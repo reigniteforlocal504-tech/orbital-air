@@ -1,0 +1,2676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orbital Air — Summer AC Survival Checklist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ══ LANDING PAGE STYLES ══ */
+
+  :root {
+    --bg: #080c12;
+    --bg-2: #0d1420;
+    --blue: #00aaff;
+    --blue-dim: #0066aa;
+    --orange: #ff6b1a;
+    --orange-dim: #cc4400;
+    --white: #f0f4ff;
+    --muted: #6b7a9a;
+    --glass: rgba(255,255,255,0.04);
+    --glass-border: rgba(255,255,255,0.08);
+    --glow-blue: 0 0 40px rgba(0,170,255,0.25);
+    --glow-orange: 0 0 40px rgba(255,107,26,0.25);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ─── NOISE GRAIN OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ─── AMBIENT GLOW ORBS ─── */
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .orb-blue { background: rgba(0,170,255,0.12); width: 600px; height: 600px; }
+  .orb-orange { background: rgba(255,107,26,0.10); width: 500px; height: 500px; }
+
+  /* ─── STICKY NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(8,12,18,0.82);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--glass-border);
+    transition: all 0.3s;
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 3px;
+    color: var(--white);
+  }
+  .nav-logo span { color: var(--blue); }
+  .nav-logo-img {
+    height: 48px;
+    width: auto;
+    filter: drop-shadow(0 0 10px rgba(0,170,255,0.35));
+    transition: filter 0.3s;
+  }
+  .nav-logo-img:hover { filter: drop-shadow(0 0 18px rgba(0,170,255,0.6)); }
+
+  .nav-slogan {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.72rem;
+    font-style: italic;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+    display: none;
+  }
+  @media (min-width: 640px) { .nav-slogan { display: block; } }
+
+  .nav-phone {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.82rem;
+    color: var(--blue);
+    text-decoration: none;
+    letter-spacing: 1px;
+    transition: color 0.2s;
+  }
+  .nav-phone:hover { color: var(--orange); }
+
+  /* ─── SECTIONS ─── */
+  section {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0,120,200,0.15) 0%, transparent 70%),
+                radial-gradient(ellipse 60% 40% at 80% 80%, rgba(255,80,0,0.10) 0%, transparent 60%),
+                var(--bg);
+    padding: 140px 0 100px;
+  }
+  #hero .orb-blue { top: -200px; right: -150px; }
+  #hero .orb-orange { bottom: -100px; left: -200px; }
+
+  .hero-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 4px;
+    color: var(--orange);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px; height: 1px;
+    background: var(--orange);
+  }
+
+  .hero-headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 12vw, 10rem);
+    line-height: 0.88;
+    letter-spacing: 2px;
+    margin-bottom: 32px;
+    color: var(--white);
+  }
+  .hero-headline .hl-blue { color: var(--blue); text-shadow: 0 0 60px rgba(0,170,255,0.5); }
+  .hero-headline .hl-orange { color: var(--orange); text-shadow: 0 0 60px rgba(255,107,26,0.5); }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: rgba(240,244,255,0.7);
+    max-width: 540px;
+    margin-bottom: 44px;
+    line-height: 1.7;
+  }
+
+  .hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--blue), #0077cc);
+    color: #fff;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.82rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 16px 36px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.3s;
+    box-shadow: var(--glow-blue);
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.12);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 60px rgba(0,170,255,0.45); }
+  .btn-primary:hover::after { opacity: 1; }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--white);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.82rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 15px 32px;
+    border: 1px solid var(--glass-border);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: border-color 0.2s, color 0.2s, box-shadow 0.3s;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
+  .btn-secondary:hover {
+    border-color: var(--orange);
+    color: var(--orange);
+    box-shadow: var(--glow-orange);
+  }
+
+  .hero-microcopy {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  /* ─── FLOATING BADGES ─── */
+  .badge-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 52px;
+  }
+  .badge {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 8px 16px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    color: var(--muted);
+    animation: floatBadge 3s ease-in-out infinite;
+  }
+  .badge:nth-child(2) { animation-delay: 0.4s; }
+  .badge:nth-child(3) { animation-delay: 0.8s; }
+  .badge:nth-child(4) { animation-delay: 1.2s; }
+  .badge:nth-child(5) { animation-delay: 1.6s; }
+  @keyframes floatBadge {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+
+  /* ─── SCROLL STATEMENT ─── */
+  #scroll-statement {
+    padding: 120px 0;
+    background: var(--bg-2);
+    border-top: 1px solid var(--glass-border);
+    border-bottom: 1px solid var(--glass-border);
+  }
+  .statement-headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 7vw, 6.5rem);
+    line-height: 0.9;
+    margin-bottom: 52px;
+    color: var(--white);
+  }
+  .statement-headline span { color: var(--blue); }
+
+  .statement-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    max-width: 500px;
+    margin-bottom: 48px;
+  }
+  .statement-list li {
+    font-size: 1.25rem;
+    color: rgba(240,244,255,0.55);
+    padding: 14px 0;
+    border-bottom: 1px solid var(--glass-border);
+    transition: color 0.3s, padding-left 0.3s;
+    cursor: default;
+  }
+  .statement-list li:hover {
+    color: var(--white);
+    padding-left: 10px;
+  }
+  .statement-list li::before {
+    content: '— ';
+    color: var(--orange);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.9rem;
+  }
+  .statement-body {
+    max-width: 580px;
+    font-size: 1.05rem;
+    color: rgba(240,244,255,0.65);
+    line-height: 1.8;
+  }
+  .statement-body strong { color: var(--white); }
+
+  /* ─── BENEFITS ─── */
+  #benefits {
+    padding: 120px 0;
+    background: var(--bg);
+  }
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 24px; height: 1px;
+    background: var(--orange);
+  }
+  .section-headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    line-height: 1;
+    margin-bottom: 20px;
+    color: var(--white);
+  }
+  .section-sub {
+    font-size: 1rem;
+    color: rgba(240,244,255,0.6);
+    max-width: 560px;
+    margin-bottom: 56px;
+    line-height: 1.75;
+  }
+
+  .benefit-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 48px;
+    max-width: 480px;
+  }
+  .benefit-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    font-size: 1.05rem;
+    color: rgba(240,244,255,0.8);
+  }
+  .benefit-list li::before {
+    content: '✓';
+    color: var(--blue);
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+    text-shadow: var(--glow-blue);
+  }
+
+  /* ─── CHECKLIST CARDS ─── */
+  #checklist {
+    padding: 120px 0;
+    background: var(--bg-2);
+    border-top: 1px solid var(--glass-border);
+  }
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    margin-bottom: 64px;
+  }
+  .card {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(16px);
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--blue), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .card:hover {
+    border-color: rgba(0,170,255,0.3);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4), var(--glow-blue);
+  }
+  .card:hover::before { opacity: 1; }
+
+  .card-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 3px;
+    color: var(--blue);
+    margin-bottom: 12px;
+    opacity: 0.7;
+  }
+  .card-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    color: var(--white);
+  }
+  .card-desc {
+    font-size: 0.88rem;
+    color: rgba(240,244,255,0.55);
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+  .card-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .card-bullets li {
+    font-size: 0.88rem;
+    color: rgba(240,244,255,0.7);
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .card-bullets li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--blue);
+    font-weight: bold;
+  }
+
+  /* Red flag card special */
+  .card.danger {
+    border-color: rgba(255,107,26,0.2);
+  }
+  .card.danger::before {
+    background: linear-gradient(90deg, transparent, var(--orange), transparent);
+  }
+  .card.danger:hover {
+    border-color: rgba(255,107,26,0.4);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4), var(--glow-orange);
+  }
+  .card.danger .card-num { color: var(--orange); }
+  .card.danger .card-bullets li::before { color: var(--orange); }
+
+  /* ─── TENSION ─── */
+  #tension {
+    padding: 120px 0;
+    background: var(--bg);
+    text-align: center;
+  }
+  .tension-headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 7vw, 6rem);
+    line-height: 0.9;
+    margin-bottom: 40px;
+    color: var(--white);
+  }
+  .tension-headline span { color: var(--orange); text-shadow: 0 0 60px rgba(255,107,26,0.5); }
+  .tension-body {
+    font-size: 1.1rem;
+    color: rgba(240,244,255,0.65);
+    max-width: 620px;
+    margin: 0 auto 48px;
+    line-height: 1.8;
+  }
+  .tension-body strong { color: var(--white); }
+
+  /* ─── RED FLAGS ─── */
+  #red-flags {
+    padding: 120px 0;
+    background: var(--bg-2);
+    border-top: 1px solid rgba(255,107,26,0.15);
+    border-bottom: 1px solid rgba(255,107,26,0.15);
+  }
+  .warning-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+  .warning-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 20px 24px;
+    background: rgba(255,107,26,0.06);
+    border: 1px solid rgba(255,107,26,0.15);
+    font-size: 0.95rem;
+    color: rgba(240,244,255,0.8);
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .warning-item:hover {
+    border-color: rgba(255,107,26,0.4);
+    background: rgba(255,107,26,0.10);
+  }
+  .warning-item::before {
+    content: '⚠';
+    color: var(--orange);
+    flex-shrink: 0;
+    font-size: 1rem;
+    margin-top: 1px;
+  }
+  .closing-line {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.88rem;
+    color: var(--orange);
+    letter-spacing: 1px;
+  }
+
+  /* ─── SECONDARY OFFER ─── */
+  #secondary-offer {
+    padding: 120px 0;
+    background: var(--bg);
+  }
+  .offer-box {
+    background: linear-gradient(135deg, rgba(0,100,180,0.12), rgba(255,80,0,0.06));
+    border: 1px solid rgba(0,170,255,0.2);
+    padding: 64px;
+    position: relative;
+    overflow: hidden;
+    clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 24px 100%, 0 calc(100% - 24px));
+  }
+  .offer-box::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--blue), var(--orange));
+  }
+  .offer-headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+  .offer-headline span { color: var(--blue); }
+  .offer-sub {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    color: var(--orange);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .offer-body {
+    font-size: 1rem;
+    color: rgba(240,244,255,0.65);
+    max-width: 540px;
+    margin-bottom: 36px;
+    line-height: 1.75;
+  }
+  .offer-items {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 44px;
+  }
+  .offer-items li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1rem;
+    color: rgba(240,244,255,0.85);
+  }
+  .offer-items li::before {
+    content: '';
+    display: block;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--blue);
+    flex-shrink: 0;
+    box-shadow: 0 0 10px var(--blue);
+  }
+
+  /* ─── WHY SECTION ─── */
+  #why {
+    padding: 120px 0;
+    background: var(--bg-2);
+    border-top: 1px solid var(--glass-border);
+  }
+  .trust-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 24px;
+    margin-top: 48px;
+  }
+  .trust-item {
+    padding: 32px 28px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    transition: border-color 0.3s;
+  }
+  .trust-item:hover { border-color: rgba(0,170,255,0.25); }
+  .trust-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--blue);
+    box-shadow: 0 0 14px var(--blue);
+    margin-bottom: 16px;
+  }
+  .trust-item p {
+    font-size: 0.95rem;
+    color: rgba(240,244,255,0.75);
+    line-height: 1.6;
+  }
+
+  /* ─── FORM ─── */
+  #form-section {
+    padding: 120px 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(0,100,200,0.12) 0%, transparent 70%),
+                var(--bg);
+  }
+  .form-wrap {
+    max-width: 560px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .form-headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+  .form-headline span { color: var(--blue); }
+  .form-sub {
+    font-size: 0.95rem;
+    color: rgba(240,244,255,0.55);
+    margin-bottom: 40px;
+    line-height: 1.7;
+  }
+  .form-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .form-fields input {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--glass-border);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    padding: 16px 20px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .form-fields input::placeholder { color: rgba(240,244,255,0.3); }
+  .form-fields input:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 20px rgba(0,170,255,0.15);
+  }
+  .consent {
+    font-size: 0.72rem;
+    color: rgba(240,244,255,0.3);
+    margin-top: 16px;
+    line-height: 1.6;
+    text-align: center;
+  }
+
+  /* ─── FAQ ─── */
+  #faq {
+    padding: 120px 0;
+    background: var(--bg-2);
+    border-top: 1px solid var(--glass-border);
+  }
+  .faq-list {
+    max-width: 700px;
+    margin-top: 52px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .faq-item {
+    border-bottom: 1px solid var(--glass-border);
+    overflow: hidden;
+  }
+  .faq-q {
+    width: 100%;
+    background: none;
+    border: none;
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 500;
+    text-align: left;
+    padding: 24px 0;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    transition: color 0.2s;
+  }
+  .faq-q:hover { color: var(--blue); }
+  .faq-icon {
+    font-family: 'Space Mono', monospace;
+    font-size: 1.2rem;
+    color: var(--blue);
+    transition: transform 0.3s;
+    flex-shrink: 0;
+  }
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s;
+    font-size: 0.95rem;
+    color: rgba(240,244,255,0.6);
+    line-height: 1.75;
+    padding: 0 0;
+  }
+  .faq-item.open .faq-a {
+    max-height: 200px;
+    padding-bottom: 24px;
+  }
+  .faq-item.open .faq-icon { transform: rotate(45deg); }
+
+  /* ─── FINAL CTA ─── */
+  #final-cta {
+    padding: 140px 0;
+    background: radial-gradient(ellipse 100% 80% at 50% 100%, rgba(0,100,200,0.18) 0%, transparent 65%),
+                radial-gradient(ellipse 60% 40% at 80% 50%, rgba(255,80,0,0.10) 0%, transparent 60%),
+                var(--bg);
+    text-align: center;
+  }
+  .final-headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 10vw, 8rem);
+    line-height: 0.88;
+    margin-bottom: 32px;
+  }
+  .final-headline .line-blue { color: var(--blue); text-shadow: 0 0 80px rgba(0,170,255,0.6); }
+  .final-headline .line-orange { color: var(--orange); text-shadow: 0 0 80px rgba(255,107,26,0.5); }
+  .final-sub {
+    font-size: 1rem;
+    color: rgba(240,244,255,0.6);
+    max-width: 560px;
+    margin: 0 auto 52px;
+    line-height: 1.75;
+  }
+  .final-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: center;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    padding: 40px 32px;
+    border-top: 1px solid var(--glass-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 3px;
+    color: var(--white);
+  }
+  .footer-logo span { color: var(--blue); }
+
+  /* ─── SCROLL REVEAL ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(36px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    width: 64px; height: 2px;
+    background: linear-gradient(90deg, var(--blue), transparent);
+    margin: 24px 0 36px;
+  }
+  .divider.orange { background: linear-gradient(90deg, var(--orange), transparent); }
+
+  /* ─── MOBILE ─── */
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .container { padding: 0 20px; }
+    #hero { padding: 120px 0 80px; }
+    .form-row { grid-template-columns: 1fr; }
+    .offer-box { padding: 40px 28px; }
+    .cards-grid { grid-template-columns: 1fr; }
+    .warning-grid { grid-template-columns: 1fr; }
+    .trust-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 480px) {
+    .trust-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; text-align: center; }
+  }
+
+
+/* ══ CHECKLIST PAGE STYLES ══ */
+
+  :root {
+    --bg: #080c12;
+    --bg-2: #0d1420;
+    --blue: #00aaff;
+    --orange: #ff6b1a;
+    --white: #f0f4ff;
+    --muted: #6b7a9a;
+    --glass: rgba(255,255,255,0.04);
+    --glass-border: rgba(255,255,255,0.08);
+    --glow-blue: 0 0 40px rgba(0,170,255,0.25);
+    --glow-orange: 0 0 40px rgba(255,107,26,0.25);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* GRAIN */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 48px;
+    background: rgba(8,12,18,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--glass-border);
+  }
+  .nav-left { display: flex; align-items: center; gap: 14px; }
+  .nav-logo-img {
+    height: 48px; width: auto;
+    filter: drop-shadow(0 0 10px rgba(0,170,255,0.35));
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 3px;
+    color: var(--white);
+    line-height: 1;
+  }
+  .nav-logo span { color: var(--blue); }
+  .nav-slogan {
+    font-size: 0.7rem;
+    font-style: italic;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+    margin-top: 2px;
+  }
+  .nav-phone {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--blue);
+    text-decoration: none;
+    letter-spacing: 1px;
+  }
+
+  /* ── PAGE HEADER ── */
+  .page-header {
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0,120,200,0.15) 0%, transparent 70%),
+                var(--bg-2);
+    border-bottom: 1px solid var(--glass-border);
+    padding: 60px 48px 52px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .page-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--blue), var(--orange), transparent);
+  }
+  .ph-logo-block { display: flex; align-items: center; gap: 20px; }
+  .ph-logo-img { height: 90px; width: auto; filter: drop-shadow(0 0 20px rgba(0,170,255,0.4)); }
+  .ph-title-block {}
+  .ph-edition {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 4px;
+    color: var(--orange);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ph-edition::before { content: ''; display: block; width: 20px; height: 1px; background: var(--orange); }
+  .ph-headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    line-height: 0.9;
+    color: var(--white);
+    letter-spacing: 1px;
+  }
+  .ph-headline span { color: var(--blue); }
+  .ph-sub {
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin-top: 10px;
+    font-style: italic;
+  }
+  .ph-right { text-align: right; }
+  .ph-score-badge {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+    padding: 10px 18px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    margin-bottom: 8px;
+    display: inline-block;
+  }
+  .ph-total {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem;
+    color: var(--blue);
+    line-height: 1;
+    display: block;
+    text-align: center;
+    text-shadow: var(--glow-blue);
+  }
+  .ph-total-label {
+    font-size: 0.7rem;
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    display: block;
+    text-align: center;
+  }
+
+  /* ── INTRO STRIP ── */
+  .intro-strip {
+    background: rgba(0,170,255,0.06);
+    border-bottom: 1px solid rgba(0,170,255,0.12);
+    padding: 18px 48px;
+    font-size: 0.9rem;
+    color: rgba(240,244,255,0.6);
+    font-style: italic;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .intro-strip::before {
+    content: '›';
+    color: var(--blue);
+    font-size: 1.4rem;
+    font-style: normal;
+  }
+
+  /* ── CONTAINER ── */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 32px; }
+
+  /* ── SECTIONS ── */
+  .checklist-section {
+    padding: 56px 0;
+    border-bottom: 1px solid var(--glass-border);
+    position: relative;
+  }
+  .checklist-section:nth-child(even) { background: var(--bg-2); }
+  .checklist-section:nth-child(odd) { background: var(--bg); }
+
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .section-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 3px;
+    color: var(--blue);
+    opacity: 0.7;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 1px;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .section-sub {
+    font-size: 0.88rem;
+    color: var(--muted);
+    max-width: 560px;
+    line-height: 1.6;
+  }
+  .section-score {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+    padding: 8px 14px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass);
+    white-space: nowrap;
+    align-self: flex-start;
+    margin-top: 6px;
+  }
+
+  /* ── CHECKLIST TABLE ── */
+  .cl-table { width: 100%; border-collapse: collapse; }
+  .cl-table th {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 10px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--glass-border);
+  }
+  .cl-table th.center { text-align: center; }
+  .cl-table td {
+    padding: 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    vertical-align: middle;
+  }
+  .cl-row {
+    display: flex;
+    align-items: center;
+    padding: 0;
+    transition: background 0.2s;
+    cursor: pointer;
+  }
+  .cl-row:hover { background: rgba(255,255,255,0.03); }
+  .cl-row.checked { background: rgba(0,170,255,0.05); }
+  .cl-row.flagged { background: rgba(255,107,26,0.06); }
+
+  .cl-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    width: 40px;
+    padding: 18px 8px 18px 16px;
+    flex-shrink: 0;
+  }
+  .cl-item {
+    flex: 1;
+    padding: 18px 16px;
+    font-size: 0.95rem;
+    color: rgba(240,244,255,0.8);
+    line-height: 1.4;
+  }
+  .cl-row.checked .cl-item {
+    color: rgba(0,170,255,0.7);
+    text-decoration: line-through;
+    text-decoration-color: rgba(0,170,255,0.3);
+  }
+
+  .cl-check-col {
+    width: 90px;
+    padding: 18px 8px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .cl-notes-col {
+    width: 180px;
+    padding: 18px 16px;
+    flex-shrink: 0;
+  }
+
+  /* Checkbox circles */
+  .check-circle {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    border: 2px solid;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 0.9rem;
+    font-weight: bold;
+  }
+  .ok-circle { border-color: rgba(0,170,255,0.4); color: transparent; }
+  .ok-circle.active { border-color: var(--blue); background: rgba(0,170,255,0.15); color: var(--blue); box-shadow: 0 0 12px rgba(0,170,255,0.3); }
+  .no-circle { border-color: rgba(255,107,26,0.4); color: transparent; }
+  .no-circle.active { border-color: var(--orange); background: rgba(255,107,26,0.15); color: var(--orange); box-shadow: 0 0 12px rgba(255,107,26,0.3); }
+
+  .cl-notes-input {
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.06);
+    color: rgba(240,244,255,0.6);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    padding: 8px 10px;
+    outline: none;
+    transition: border-color 0.2s;
+    resize: none;
+    height: 34px;
+  }
+  .cl-notes-input:focus { border-color: rgba(0,170,255,0.3); height: 60px; }
+
+  /* ── TIP BOX ── */
+  .tip-box {
+    margin-top: 20px;
+    padding: 16px 20px 16px 50px;
+    background: rgba(0,170,255,0.06);
+    border-left: 2px solid var(--blue);
+    font-size: 0.88rem;
+    color: rgba(240,244,255,0.65);
+    line-height: 1.6;
+    position: relative;
+  }
+  .tip-box::before {
+    content: '›';
+    position: absolute;
+    left: 18px;
+    top: 15px;
+    color: var(--blue);
+    font-size: 1.3rem;
+    font-weight: bold;
+  }
+  .tip-box strong { color: var(--blue); }
+
+  /* ── FILTER GUIDE ── */
+  .filter-guide {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+  }
+  .fg-item {
+    flex: 1;
+    min-width: 140px;
+    padding: 14px 16px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+  .fg-item .fg-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .fg-ok .fg-label { color: var(--blue); }
+  .fg-watch .fg-label { color: var(--orange); }
+  .fg-bad .fg-label { color: #ff3333; }
+  .fg-item p { color: rgba(240,244,255,0.6); }
+
+  /* ── RED FLAG SECTION ── */
+  .danger-section {
+    background: rgba(255,60,0,0.04) !important;
+    border-top: 1px solid rgba(255,107,26,0.2);
+    border-bottom: 1px solid rgba(255,107,26,0.2);
+  }
+  .danger-section .section-num { color: var(--orange); }
+  .danger-section .ok-circle { border-color: rgba(0,170,255,0.3); }
+  .danger-note {
+    margin-top: 20px;
+    padding: 20px 24px 20px 52px;
+    background: rgba(255,60,0,0.08);
+    border: 1px solid rgba(255,107,26,0.25);
+    font-size: 0.9rem;
+    color: rgba(240,244,255,0.75);
+    line-height: 1.6;
+    position: relative;
+  }
+  .danger-note::before {
+    content: '⚠';
+    position: absolute;
+    left: 18px;
+    top: 19px;
+    color: var(--orange);
+    font-size: 1.1rem;
+  }
+  .danger-note strong { color: var(--orange); font-family: 'Space Mono', monospace; font-size: 1rem; }
+
+  /* ── RESULTS BOX ── */
+  #results-section {
+    padding: 72px 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(0,100,200,0.12) 0%, transparent 70%),
+                var(--bg);
+  }
+  .results-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 32px;
+  }
+  .result-card {
+    padding: 32px 28px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    position: relative;
+    overflow: hidden;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
+  .result-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--blue), transparent);
+  }
+  .result-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 3px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .result-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4.5rem;
+    line-height: 1;
+    color: var(--blue);
+    text-shadow: var(--glow-blue);
+  }
+  .result-card.not-ok .result-num { color: var(--orange); text-shadow: var(--glow-orange); }
+  .result-card.not-ok::before { background: linear-gradient(90deg, var(--orange), transparent); }
+  .result-card.red-flag .result-num { color: #ff3333; text-shadow: 0 0 30px rgba(255,50,50,0.4); }
+  .result-card.red-flag::before { background: linear-gradient(90deg, #ff3333, transparent); }
+  .result-card.total .result-num { color: var(--white); text-shadow: none; }
+
+  /* ── VERDICT BOX ── */
+  .verdict-box {
+    padding: 36px 40px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass);
+    margin-bottom: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .verdict-box::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--blue), var(--orange));
+  }
+  #verdict-headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+  #verdict-body {
+    font-size: 0.95rem;
+    color: rgba(240,244,255,0.65);
+    line-height: 1.75;
+    max-width: 600px;
+  }
+
+  /* ── SCORING TABLE ── */
+  .scoring-table { width: 100%; border-collapse: collapse; margin-bottom: 40px; }
+  .scoring-table th {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--glass-border);
+  }
+  .scoring-table td {
+    padding: 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    font-size: 0.9rem;
+    color: rgba(240,244,255,0.75);
+    line-height: 1.5;
+    vertical-align: top;
+  }
+  .scoring-table tr:hover td { background: rgba(255,255,255,0.02); }
+  .score-tier {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    padding: 4px 10px;
+    display: inline-block;
+    white-space: nowrap;
+  }
+  .tier-green { color: var(--blue); border: 1px solid rgba(0,170,255,0.3); }
+  .tier-yellow { color: var(--orange); border: 1px solid rgba(255,107,26,0.3); }
+  .tier-red { color: #ff4444; border: 1px solid rgba(255,50,50,0.3); }
+
+  /* ── CTA BLOCK ── */
+  .cta-block {
+    padding: 52px;
+    background: linear-gradient(135deg, rgba(0,100,180,0.12), rgba(255,80,0,0.06));
+    border: 1px solid rgba(0,170,255,0.2);
+    position: relative;
+    overflow: hidden;
+    clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+  }
+  .cta-block::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--blue), var(--orange));
+  }
+  .cta-headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .cta-headline span { color: var(--blue); }
+  .cta-sub {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    color: var(--orange);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .cta-body {
+    font-size: 0.95rem;
+    color: rgba(240,244,255,0.65);
+    max-width: 520px;
+    margin-bottom: 28px;
+    line-height: 1.75;
+  }
+  .cta-items {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 36px;
+  }
+  .cta-items li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.93rem;
+    color: rgba(240,244,255,0.8);
+  }
+  .cta-items li::before {
+    content: '';
+    display: block;
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--blue);
+    flex-shrink: 0;
+    box-shadow: 0 0 8px var(--blue);
+  }
+  .cta-btns { display: flex; flex-wrap: wrap; gap: 14px; }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--blue), #0077cc);
+    color: #fff;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 15px 32px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: transform 0.2s, box-shadow 0.3s;
+    box-shadow: var(--glow-blue);
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 50px rgba(0,170,255,0.4); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--white);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    border: 1px solid var(--glass-border);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: border-color 0.2s, color 0.2s, box-shadow 0.3s;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+  .btn-secondary:hover { border-color: var(--orange); color: var(--orange); box-shadow: var(--glow-orange); }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 36px 48px;
+    border-top: 1px solid var(--glass-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .footer-left { display: flex; align-items: center; gap: 12px; }
+  .footer-logo-img { height: 40px; width: auto; filter: drop-shadow(0 0 8px rgba(0,170,255,0.3)); }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 3px;
+    color: var(--white);
+    line-height: 1;
+  }
+  .footer-logo span { color: var(--blue); }
+  .footer-slogan { font-style: italic; font-size: 0.7rem; margin-top: 2px; color: var(--muted); }
+  .footer-phone {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--blue);
+    text-decoration: none;
+    letter-spacing: 1px;
+  }
+
+  /* ── REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-d1 { transition-delay: 0.1s; }
+  .reveal-d2 { transition-delay: 0.2s; }
+  .reveal-d3 { transition-delay: 0.3s; }
+
+  /* ── PROGRESS BAR ── */
+  .progress-bar-wrap {
+    position: sticky;
+    top: 77px;
+    z-index: 90;
+    background: var(--bg-2);
+    border-bottom: 1px solid var(--glass-border);
+    padding: 12px 48px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .progress-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .progress-track {
+    flex: 1;
+    height: 4px;
+    background: rgba(255,255,255,0.06);
+    min-width: 100px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--blue), var(--orange));
+    width: 0%;
+    transition: width 0.4s ease;
+    box-shadow: 0 0 12px rgba(0,170,255,0.5);
+  }
+  .progress-stats {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--muted);
+    letter-spacing: 1px;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .stat-ok { color: var(--blue); }
+  .stat-no { color: var(--orange); }
+  .stat-flag { color: #ff4444; }
+
+  @media (max-width: 768px) {
+    nav { padding: 12px 20px; }
+    .page-header { padding: 40px 20px 36px; }
+    .intro-strip { padding: 16px 20px; }
+    .container { padding: 0 20px; }
+    .results-grid { grid-template-columns: 1fr 1fr; }
+    .cta-block { padding: 32px 24px; }
+    footer { padding: 28px 20px; flex-direction: column; text-align: center; }
+    .cl-notes-col { display: none; }
+    .progress-bar-wrap { padding: 10px 20px; top: 68px; }
+  }
+
+
+/* ══ VIEW SWITCHING ══ */
+#view-landing  { display: block; }
+#view-checklist { display: none; }
+</style>
+</head>
+<body>
+<script>
+/* ── LOGO ── */
+var ORBITAL_LOGO_SRC = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAADICAYAAACtWK6eAABw3ElEQVR42u29d5ycVdk3/r3OOff0me0lvYcUIEAIgVCSiEgTEGEjCIJgQVBERERF2KxSRIoUAUWxoAhmfZDeIQklQEjo6b0n23en3/c55/r9cc/sbvB5n9/7vo+vD+D9/XxmZ3Zm7pl7Zs73XP26gAABAgQIECBAgAABAgQIECBAgAABAgQIECBAgAABAgQIECBAgAABAgQIECBAgAABAgQIECBAgAABAgQIECBAgAABAgQIECBAgAABAgQIECBAgAABAgQIECBAgAABAgQIECBAgAABAgQIECBAgAABAgQIECBAgAABAgQIEOBDaF6o0Myi//8FC+TA/0xoZgEuXTc3D7p/ofqHYwME+NiiaYHEAvYX/wKWAGivx5np/55kvDdxFrAcIFOA/xdQwVfw35EKLIBFAphj0UIWzc0CLfMMWvd+2v6XPRPPJOpOMaZv1RaitwFg6I+WXE/SGb3jpzPOHHPVsiNNJPkTXcxElVBh8vIvbbn20EumNC0IZadOOAskG6zNP7+thZaBmUDEaIHe6zxayPrXYIA4+HECgvzPk6OFLADbLxmI7Kirlh7PUn0HpCoF68fP5Ueu/b0XSTHR/XCqcsObnx6hTKLOJBp/YLNdbQBgiYez8eaw1seBjDEw7vRfL3PadqqnmcSBsHo5ROwnw69aes12op8M+/FrE4RQXwfoA3K7X97aQhsBoHQ+8CVXKzCvyQZk+e+Bgq/g/x6jf/z6NKtCBytjVm/86YxXR/z4jXkiEnsArns12HRTJHmncXM3bmuZ/v3hV76+GpF4mDz3HQJ6WNBINhjdsOfNSW21Bx5nQ6H/IKv/KpyICqVCFxQ70rNFKPyom+keteuGI7eOuHr5FyCdB8Md2yvyVbWnIFx5nyiml5ATHg+vcFOopu12r2vIYXH0LFvZMjcT/DqBBPmf2VCamwkrp9KIfcffbZjOFIw9VuB1AK9CyKtsMfvHbT899FoAGHH1MragawF8n4Qo2mL2OpC6GuChcItHWRF+sWPIxLg1ZMAALG+1zBGvqzvGLBu0V8zsuuHIrQCgvO5FrqhDIVmZJKiDbL5v6bZrDj582FXLvkOM67kt/qCV5q60rBIjr172BoDHPUov3NUypzOQIgFB/lWeKImWuXrklW98jZm+qoqFAzZdf9h7ZUNZAL1WOI39bCIxioxNA4BlpKwIVTn5wjyEaHqv461POjVJ9sxQWGZmT+24dsaV5WOHNC97GAbXDmt+Z4Hw3D+5Sl3ORm/Ycd2sHcOuXj5ZOuFJI+cvf4LJmchu/skN187eBmDK8B8vfRlCHgUhDnI4NROg72EBS8wjE/yAAUH+RXKED4cuvr7p+sPe83X/FgsAbPTVCMdeGH7V8udAKEI6x0ibOwMACaI/Sms3bL1x1lsA3hrSvCwm8n3zXNvVLrhmD5E9elTzpsgWbNZY2c67Wg7uGP6DhYczVVzDofDVsHansulzh3x3Ya1woseSmz+diS4DvO7t6skmABh7xXMVRRLTqZj7wrYbjnxs0g/eqAGAgBwBQf41mNrOACC0fsgmqx8ZfvXrZ0Lbl6QTuYSsN27zT2eeNuwHLx1KoeSXmeBRITdzy3Uz3wEzbSOa32/cr2ylXS0H54C9/F0LASZgNHyViGn7z2g9gDMGn8Lw5iXVwrjfM5XFJ0W3LFpG6yg9Z+QWtGzW4arPCohQ1NOvAcDqn83sDH60AP9iNctXp0ZcufQnw5rfygy9elnXyPlvfTD6qiWz/9NgXvm+psGBQfhxDAA1J9+QlF96/Fb1xYe+0X9M0wL5X733YFk25sevfnbMVa/OAIBRVy/966irl77ue7IWSJ9wAQIv1r8cTADx0B88V0OxmuodVx+0bm9CLCot5FJ8ZDCaFki0zjMAID//4LE2mvwFR+KTyWigkP09b119CZZckUbTAhnVxYNMNDLUAK4suOvdh85a55NkjkDLXP3hs5rS/PJINiq86prD1oMZoMA4DwjyP4VBC72fGB8mw4cxe6HC4rkao5ojdMRBP2UV/h4JAnTRIzCxk1QoZt+Tbt/XdOtZS8UZrX/jVONpYAPKtP/dPtD0+X943wULJJqabECG/zcI0hT+b9E6z/i5UyW1578iR3Ozn2e1eK5Wp/7pUDr84CUcSn1PQlsu5Az3ppXtyysu9mpywvvrUOVLoumBL0sp2tjLGXYLRjD95/rSvHmmnxyDzydAIEE+FpjdrLC4RTNAzucX/MiEw81wQo6wBc/0ZtXQmIO7LzwIa3dkcMWf3iWbjBkZi0qrCWTdPitFHDIinXz67+7k00+nla20lwQJEHixPlbWiZ+MKBYtWkRz72pntM7Tqbk/H+dUj/iNjlfMlV6GTT5vTE9OnX7wENx00QwMHRLHZ0E4aGyKL7pruVjT1s2yJsmWRArWaiiC9YoFaiELNCtmVgB4/nxwy3xwoF4FEuQjT4jSd2lo0GIlAOGj7zjXjVf8gqPJKglX60xeJK2m6790AL522hRkixquZ2AZqEyEkO7z8IO736TfL97MqElBOsoaVqLS5Jevv/WEcxqGp1YZ+w/nIObPXyRWTm3n1sAeCQjyP43m5maBOXMEFs2xLR+yPRY8/kZj04mHTN64cfeUE7/36LFrCuGTKCLBsJq78vKoSdW4/ZLDMW1yPfKehSBAGwspBZiZhCQ4DP7jI6vw3d+9hR4IcpJRhgs6oEYVbvrKQcuPmjn6zRff3fzyH//22pr77v3LJux6PLfXOSxYIIEmNDXBUkCWgCD/IlFBC1pbxYqmJm6hAVL8+k+Lh+w3bdihQ2urZlel4gel4uF9P1i7p+obNyzEa9vSkBFhvYKG8DxxVdN+fPm50+FEHKze0Ib1G3aDwWhsrEI2XUAmW0AiHsZB+4+m2soIr1jbgW/dsgSL1nRC1KbYZouiISRx6zcOwxnHjce6bR327ZVbtm3b1fVewXNf9gwvfvyJZR8sf7wltzdZgHnz5lkAAVkCgvw/kBaYI1oGxR1+fOtjExpr48dXVyZOHNFYdciB+42pjIf82N6fHnoT3/jZ0yZHylJVgrgnLyc0JOiuyz/Nnz5iNHZ3ZlGZiuEPf1uCC6/8O+A4OPvk/fDqe7uwad0e7DOlAUvu/yZcbSkedVgy4af3vomf/cf7QCIMWFi09fAZc0fjty0ni3g8LDrTLlas24G2jm5kcoVNvZnsy13dmafXbW5/7oFbLugYIAvLQKoERvo/jRgrp06llnnzDNBiz7/8huSIEVNPqaqKnZVMRGfX11ZFk7EQGmrjEGSLhYJRF1zZKu/76zJgVI1QSkj09vG8I8fh59/9NGpqYtjZngGBQQQYYwDLAAOusSgyA0zQAJgtJIGzuSJIEK791qGYsU8tLrnjJex0PSkb4nhw4Vp+/o1b6Y8/OQUnzJ2E/ScOwSppdTw2ZAxJNaazO33OmOE79xww6bHnutPp+ze8/vfn5pVysgKiBAT57+hS1LSgVfjEAM753q/HDRk65CsVifAXqyorRoUdQiGf5R078oVoSIWy2RrRnfbCDuncjOljdkbikfo/PPde0u3J8eH7NeAP152M7kyRO7pzcKSAsUDR1RjZWInTj50IkKSZU4dyY0UUu8dW0dChFWwZsNYSiJgtY9uePnz+2Em0a08nf+um5xiVcYwdXUHHHTRm68Mvvr+ztiZUHFJfOSkSiTbE4zF4xQJGNabckQ2pBtfQ2Zu27Tl71LCh70ybe9bvu/Zk/zJvHnWU1a+mpqaAKAFB/vfQ1LRAtraSaZ0H87nv3jNxSGX1d1OJyBdTyVjSLWaxZctml0ggHouGkqlkxPPcbF9u56J3Vm98JB6OPNNy8Ylb33hv068eWbLqgj1dGS8UYpXOeSgWNCkp2FoGWwu2DG0MOtMZQEoueJp7snnqyKY5ko2wsZYAgK1v6ggCMvkiEwygC7BZmPH7DVV3XnniVdEQ3feba4A9zAmZ3XWkdounCknHKCc8OhRSiBtPN+4/2h44ZdQBu9p7b1u5dssVP/v1E/d1d2fvnjdv3tYyUebNC2IrAUH+1/qUaMZ8tLSQOfpL19WMHD368mgk+q1I2Il3d3Wibc/OopJCxuPxUDSikC+6q4tdPfdbtg9ce8nnNwAA6mYnYI6d98iTy2bBFhnWE9ZoWGZYtjCWARCMtRCCsKOtlxcu2kRQITTUVtHid3Zg19oOGjU1BwL72pfvQmZrfM+tZQtYDRhPuG6Or77loZZC+HMHN+479MkGmvoKsPIpAE/t2cOJzvSOzyaT8S8qKY4LRWMhk8vypNF1xYmj6obuaEv/YOk7q79xzZ0P35Xpy940b9687uZmFsB8tJRS9wMEBBmQGi3zTAtacPyF95xTV1v5k1g0OqqjbQeyfemiCimZqkiFlVTIFYqv5/K5O7tlckFry2kuAFSMbfpUkWJnmVDoBJ23jXs6ewFdtGQ9AbZga2GtZQIBIFhjoI0BAaQSgHQsRUPC1iQEdaWYqyKCPW2J2YIZLIjAYFgwBDMkMZgNsS4g7ZrRaBh5cYeIXiynzNkZ4iOej8P8taGBngLwIIAH31m7/UAAX41GQmdFwk5FrlDE+JHVhdFDD6nctLP3R6++ufLMK3/x1ytbLqUHyvbJvKB+JCAIAJrd3CxbW+bpmV+4fvTwYcNvT8TjJ+XSXdi8bq0LayieTIYVKeSyuRcyOXHbQ3d88zEAGA+Ek+PPOD/Hztf6nOih7EQgiEGFtA4pIikg2NMo5LLwPI1i0YUUAkQAkUA6ncecwybj+fu/i1BIcjIeJa0NXE8jHApBCAVrLVtr4BnrBxINI+8amL4skIpDKQexqLSSjIGSwsQrhuYhzikUi+eoKd/8IO7QnyaZjj8eMHH42wC+ufyDrb8YO7z6W07Y+aoA4tqw2WdkjR7RMGvM2yu3/KX63ie/sG3rru/Om0cbA9vk393N29wsmgG0tLTYT331ttOrU9V3hpSs3751k06n0xyNxpxwNApYvZxIXPPin694GADGVn26Ymeq6iueDH3NRpKTWIZAxFYKYUEQurOHTjlmfzzx8vtAOoeTTzgAt1/zVRjLlEhEOR5xEA6p/+N9yWoXEIQlyzfip7c/gXc3tsMqhWQijI2rdwO1lZBSMCxbwywAErAWItu3O8r6vtFx554Vy+/YAABvrd08ZeKwxivD4dAXhSS4rudGQo5o6ymoF5e827Fu084rrv7W538HAE0LFsjWf3Pb5N+OIE1NTbK1tdUAwLEX3P2zVLLiir6uDuzeudMDgSLxpGLWPbDmJ0vfX3oX1j9dnDJlSmhD36Svu07kMg4nR0MpCEGGhIRxtUAmC1iNoY1JzDl4Is85bCKOOmwy7TNhOAAHAJNbdLmtu4Cd3QXs6nFpS0+RezMe+jxLXa7lgiUiJRCPhlEdDyEVlqhPOhieCmFYZQhDEoprEo7/Idwilq/ahqdfXssvvLmRXvtgGwqZIhAJE+JRVmTZaGuZhAITZD7dG7H5u2Y2eLe9+OK9ewBgd0f6mGQ8cmMsoqZlC64Nh5Q2lkNvrdyOV5d98LsXXnzm0qfvv6Pvf2HA00DM0fcnBAT5xHip5pkpn7m0esyEfe+LhKMn7ti8zvT29nAoHJFOOEqeV3yykM18d83C29YQgNDwk47zROQnNlIxA8qBlKQtSHDOIxQKqK2P49hZ++Dzxx6EY+ZMQzKZAgB0dGTw9urdWLqmDcs3dmNVWx7b8xYZIwlCAo7DkIoQKt12FOAIglSAkoAQAAEhSZwISaoNSQxPKp5SG8Ks0RU4cmwlhif8z9W+qx0PvfABHnh2BV7+YAdswSPEw5BhZVkba5kVDEEW+rbGoW/o/WX9PTS3Rf9ywcLEeSfOalaO/B6EgOe6XiTs0M7OjHrpjZUr3v5g47k3//Cs5b/+9TKnqmqjLWUR8H9GCGYWra2tVFdXRwDQPmcOr5g/nz/uRv+/DUFmNzerxS0tevrnrhw3ZMS4RwRo6ua1Kz1XG4pEYspa41roH33w1I03A0Bd3ezGLlUx30YSF3A4DqmUNkwC6TwBGgdPHY5zTj0MTSfPpMaGegYs3np3Cz392kZ+/p3d9Pb2DPcULCAdQiTCiEX8HT4cgnQUSCkmKUg4ioWUEEpASklSCVZKQipBJIgFETERDJhdC3KNZbZMCUmYWBnC7BFxPnlSFQ4ZHgEArF+3E7956E385dl3sX1nLxALQ4YV2FpjjVFkGSLb+1Jj2H5/53v3vMEA2rp6P5uMR38TCTmN6VzBJmMRowFnyfJ12fdXbznrW2cf88jg73LhwoWqvb1dAEBdU5OdS6T/q+9+4cKFas6cOQx8/IKT/xYEmT27WS1e3KJnnHbNwUOGj3i0kMkM2bJxnUdCkhOJK+3mNxeK+XM2vfTLlwmAU3/0KV6o8jaOVowSjjAMCU7nJAT4hMMn4ptfPhonHHMIAInV63bQX5/6gB9dsgnvbOuFtRKIxwnxCEQ4zMJRxNJhlhIsFdhRgFJESrFQEsKRJJVkqSQJJaGkYKkEpBQQgkgKwf41sRAEKQEQQVugYCwVXMvSWhqVcPj4MXE656A6Hl8pYXJ53PMfS3HHgjdo1YY2IKJYhiWzNtZCKuQyHvq6bsb2P18LIPPcc8sqDjhwwq8z+eLpfdk8CUG2UDRq6fubTEdP5kFYVqRUjZRcIQgVJIQTdhRHwsqmYtG+RDTcHQnJfDwa3gwSG0OOfD/tFdYdPX3qlg9JGvlxIgr9u5Bj5hk3zqyvb3gq29tVtWXDeq3CEVZOxNE6/0o2kzlj++u/3jFkyGdjuw3/jKOJiykSh1DKM5mCgvZw/FH78PcvOpnmHHEgAA+PPv0+fvvwW3juvV0ouIKQSACxCKuQAxYSFgKsFKAcguMwlASkAhyHyPHJQUqRVIKloyAHJAikJJZSkhDEUhKkIAghSAhACmKASBB8wggiZua0ZyhbNIiAcUhNiL82vRafGZcAYOi+1jf42t8vxtr1e4CoQ05IGGmNSIUVjR0SffP8sz/zdCQkxtVURMdUJKLTE9EwxWNhEQk5lIpHRCoR2+s7LXgGnmHk8h76snnkCy6Kroa1FpGwg2gkBCUYbEwGxBuUlK+yxeOr3l/24gknnFAsE4Xoo+9O/kQTpGxzHD7v+mnVQ4a9mO7qqN62aYNWkRgLGXJMMftgOr3+K7uWP54LV8wc7UYb/8zxysNlSBmjDaE3K6YfMJKvuuQUnHLCkax1kf7y0FLcsWAZlq3tACJRIJWECjmwkGAhiYVkKAUICZQJohTDkYB0gJAioSSEkkyOKksPSCWhlCApBfvSQ5CUBCkFpKCSRAFLQSSIWBCBBEH4ARYIAgjMrgH15D32XI2pFQ6dt28lnzmtCjAad9y/BPc8swI9fWkcuM8QTBheZapTMVWTjCHqALm8i2LeRW82i7a2HmR6e422RmTynlEhSQ4JJBNJWVGVxOhhlRjVWMHjRzV4Y0Y0cCQWIwCivSfDnV19AFsRi0VlMh5HNBaB0Rqu664qaPd3a3bt+NXcfffNfBxI8oklSHNzs2hpabHTTmkePXLU2Jezvd3Dt2xYp1U4wkI6jlvI/mHDS3ecD4Cj1UfMLERq/srx6lEy5HimN6NSMYkrLjwel110CsKhCP78H0tw8x9foXc2dAPxOEQyAZLKlxRSMkSJDEICUjKkLJFDAo7jk0VKkKPgSw/JwpcgKKtYSgmWUvj3CQElCeXbJWnRL1F8qUIQRBAEgNnvXmoZzEzGMnoKmnvTRZqSkLhiVj2fMKkChVwBl97wN/zqoWWAkiQJxuQKBsYTyGZWYteun0OEQt+48otfPWjf8bM6e3o8r+jJ9p40tuzqNo899/bj3F0MISImIKRGIBqPDq1LYtroahx3+CR9wqcOpPHjRggAaOvsZcvMjiNYkKBIJCKjIYVs3l2Xyea+31hX9TAzCwD8UVW5PqEEYWpunk8PPrctPv6gWa+6+cJ+G1ev1CocYVJhxyv2/W7D4ju/AgCy4ohP23jtQ0hUJkkobbv65BEzx+CO687HAftOxBtvrcaPb3kKzy/bBiSSJJIJAAQrFCAVQyjfMJCSIRUgJPXfVhJQinxJohhKgRzf1hBS+YZ5iRxSSV9aKAFVJogSLCWRkoLLpJBKkCCwkgTlq10siAjk9yIylmENs7ZM1lhoa9GVddGXcTG3PsTXHD0MkxujePz5d3DhT/+G7XvSpCqibDyXhbYmZnP3umt+c2HB4xCAPwGYlytqz/M8UfQMdfakX588ZshxAPIHfvanY9bs6Dkg77onoWiOA6POSQgce9AI73vnHytnH3kAGQCZjJ8+41c6kgmHw44QAt296VsaqlOXfZRJ8kkkCDU1LRCtrfPMCRfe/YgkdfKaFe96EJKUE1PFQubPG1664xwAHK464rhivP7vIp6KWBYGvX3i4vPm4safnAetDa79xWP4xV+Xo2AVyaoUmBRbEgQqSQjpG9wQ/eQApPClhVAoiQCGkgSlmByfNEIpEkpAyBI5HAklJaTyVSklBaQULBVBifL/1H/dL10kkfQJAlHStQyD2DJra0lrZtczMNrC0wZ7MkWIgotvH1CNKz89HD3daZz9/T/jicWrIKviZLXHbCU56d2vehsePwHo6lu1cecd9XX13+rp6fastYJFWK7fvO21qO446uhPzdXM/iI6cvZ3a9/Pic/2WLrUFsz+KPThC5+ebG6++kti2NA65ApFMMNPm7HWMjNXJOJq+56u349orDn/o2q8f+JaxMxubpatrfPMcRfc+dNwOHbyprUrPCEFOaGI0m762Q0v7f4yAJbVhx/jxur+LhIVYetZE/Zy8u4bvoTbr7+Ilr+9EUecfjOu/91rKMSTkFUpGCZYCF+FEoIgJEEIAMS+jgOAiECl8nRB5OeWoHzd/5T+SBuB+rcoYvafSgwiEBEJUAkgQUSi9LJSgErqFQsh+lUuKYlCkqAUwZGCHUUIKeFLHUmoj4colozgJ2920lF3fkBtBYHHf3MhrrrwaJjuDCAcIgXXS9QfLiec+swR+32xavLYoRfv2LHjpmg84UAIFnC9EcMaD+vyEr+xDHzr4tvCtmmBXLz4lo6uN2/6w2n5zTMqwrhc1dTm/rpoqzzs1Gvt0rfWIhYJQ0oBYyysZcEM0dGTLjY0VJ+3ZtPOn5VsERFIkH+BUf6Zr9x0TDJZ8+yWDat0NpuHcqLK04UVubaOI7e+/5fuaPXhh+YjNc+JZHXCFo2pirB84K6L+di5h+Cmux/F1Xe+gDyFoCqSMJaIhfJVKKF8UgjJJVsDkIogxIBEKRvnvto1SIJIppLninyjnIWSJKT0VSoloEpqllKClfSNdCUEpBLs+AY7KUmsSoZ7SYpAECClIFEa42Mts7FMxjJ7niVXW3ie5qJryXU1rLHY3VeAk83j5qOH8vlHjcAf/2MJvta8AF4kQkLAs651ZLZryedH157Q+vwNvW+8t+nWhoa6S/K5jEdE6MpoZ8OmbZd+6aRDb21euFC1zJ1rMLtZYnGLBoDUPl8/2K2seaRQNEOrOGtefuByMXXyKOQKRWTzRRABnjZghmFItWVP2+GH7zdhyUctWfITJEGYpkxZwdNOaa5Mpqp+29uxi/PZLBwnTNYUe43X3bT1/b90hysOHlsIVz0sEpUJm3dNTYTFE/d9n+fM2p/O+OaduPymZ5CPJUkm49CGwaIc1RYlSTDo9oBYKN2m0u3+7acsJbj/8bK48IUIE7gUmaaync1gEDMY7E80pP7QNQ90TKGBHU4QAczsCy6wIJAkYkm+W9i/FqWYimDLQE3UYUpE8ZXHt+Ci+1bQuafNwqN3nEehQpGtYUc45JlE7ayHt7T/iXmBnLn/mO9s2brzTx47TtH1EA/BVKaSN929YPEhLXPn6gULFogSOQjTv+70rblnWbR9z7FOSHZ2c4zmfee3NpfLIxIKAyh5zFwDv2pSIkTqan+TQ6Bi/T+RHgtaRUtLix0/suEWaG9kV9sOEwqHIIWV1s1+fd1Lf1o1ZMj0mBuubUWiqoFdrSvCVjx5/w8wfuxwfOqMG/ivT60k1VBLRIKNJYCkPw+QaBAJSouYfD2o/37fUP6wgN6bSIMYAgaYifxlXWI4gQYNGCQuPa/MPmb06/H+tX9yXH5/lGaEUvl8qKzWMRFxidskpWALopAUXF2ToLvf7cTxN72OY+ZO4yd/9TWECkVmA4cUu16s5qTwhCdvkwTc/5uF39i2Y8/Svjw7lq2prU7KWDjyx8tufCbe1NTE5foVLL/Hw/SvO90bf/eBattxvpOMipXrO3Hbvc9ACCDkOEhn8sjmCsjmXdne2cVFT8+++4GFo4nINn+EukN+IgjS1ORnnX7+W3d9OhoJnbdn23otlYJSYWW93B2rXvrtAgLQpivuQKL6IGHZE25etv7muxg+pB5HnHotlnzQTqq+EtrT5a2Y+iUHhP9V7bXwqOyVKS17+rDG6v/De++IXF7/pUeZCJZLBBh4ki8quMTGfmKUCDTwPywzW/YPsAxiMHH/e/aTmMocEmX7RggQCYAFKqsTeHpbDkc1L8KRh0zCI3d+BSKXZcHkkIR2I1XfDI/60tfuueeC3Jq1O87c1d7Vubszp0IOucNHDJ00vNH5KRHZ1tZB62n5PR5mN6vC5vsepWzfM1RXL+/82+smnc4imYii4Gp09+WQzReRzuQNyXBEKXkEAGDOnIAg/0w7asqUFTxlSlMoFlG35HvbAeNxKBRSVmfe6/Hy3ycAquqIM22k5nyplGe6utVdP/sypk0Zh6OarsfaXTlSVUlobcvqEw1a7KXlO1iK9JNk4LpMCio9cSCpb5BVDga4/IDfpYEHlCfuf8AvJ/QlBTMz+5WJFmwtw1rAoHxf6eI/h41F2f4A+zGR8msTMxOTr/f1fzxBMJY5WRWnJR0eZl35POYevh/uvfYLMB3dJIWQcJTJR1O31004e9p3v3LMxi3b91y0uysn2joyFBZap1LJS6757bMHz5tHpmnB3qMbGEwy7/5WELBjV5peWboWAn4vsO6+HNKZAvVliux5BgVX7wMAcwIV65+HBQsWiJaWFnvYKZ/+SiIs9st0t3mhkBTEroXnfnPL4j8W6uIzG3Q4dbuIxazu6BbnnzsXZ3/+Uzjmizdgw87sIHLIko3Rr6bwoNuDLv0Cg/uFRVle9CtQpWcQ/lG8lPSjMiHA/kJGv+EBsv6ldJvB1jczLJeaoVjAGkb5ecYyGwNYy2Qts7UMUyJTWcLw4Cx1DJhMRETagGOVMVre49GR33sM5552JK648GjWbT2klABH4pFOG/5187m/j1z+5c8s6Ozq+cvW9ryTyeZNfW2lkFLcBABTmpoG3mHxfAMQR615TVo3S8KR763dYQHA8wx60wXqyxXRly1QruihrSs90hcgczggyD/JMG9qarJnXdycqojQlbnu7awkczjsSKvzv1/+/D2vEIDOaOwGStTUmnTWTpo6TN7cfB7P++Zd/N6aDlLVSWjPlAzxfqObB0mGQQsb/2iIg3gvcpSVHy4pV5YHPYbBOlNZPJQkBzPbfiIwW+s/ZbCEsEzWL+H1A4LWsu+xsjCGUZYcxjJpP1gIMyBlmC0PkkuDTP2SH1kbIFwZx5vtBXzmh0/hZ1fMw+wjxrHuyQgprLbxqpk3vLLoMiJg9+7sZW2d3e1rtvY4wrpeVWXl7B/d9uhJLUR2wQKWg7XMMallbSzFLg5FsXF3DwAgW3DRm8lzOldEJu9yNu+hrSNDADB//iIKCPJPSSeZL4mIa2qGfiUs7TA3160jYamsl+3O5gvNAFO89sijOFJxLkBGWFf88daL+ObfPE1PPP0uqbpKaM2+a7Zk6/prRtAAUfwCvUHbbem2YN8+AZVMg71FzCBt7EOk7ndVcb/EsGyZfYniE8OXHpbZJ4QvDUxpoRvLPiHYj5wbw9D+46wNQxuw9knD2gwcW7qwtUw8mJxl7VAQtAGc2gp6bkU7Xfar1+mxuy5AZdwBa5YkYVwZ/tHQSWdOuOn7n92dyxdaOjNabGvr5epUFOSEfwgAK1bM30sCLF++3LCFhnKglM+d9u4MetJ5dPfluDdbRE86h462tjb/iEWBivXPsD1aWuabSy+9OVoZwcWFvj0cUuCIQ0LY4u3vvnjfjgUgkZOR6ymWgu3o4u996yRq68zxNTc/CjWkDkabgcW/l+4EfGh0Mg8Y4h9a9EQ8yKWLQd5YGizp9rK+SyuTGVRuHuebHbakPnGp2QNT2c4oN38wxieEtRZGWzbGDpCk//YgiWIsG2PZ7C2JSoT0STKg5vlnrTXDGVKJW/72Dp5a3oZ7r/sCbFcvCSlgo8nYnoL6iSDg7bXrf9uX7nl/3fY+p5jPe5UVicMuuuHRo1taWuxgW2Sffc6Pi1AoBSIMr69B0Sti+54eyhY86k0XoA2jsyuN5e9u3AIAiz46/Pj4EqS5uVkCxEPHVZ9elRBjTLFXR0LCsV62LVfM/BIAfbn2iOMRqZxl80UzbGydnHf8ofjaD+4lqqz09XII7m91SIMWf/m+vZT1/1QicL+Vwf3hCh4UHy+tvpK4sNzvguKSgWF9TxQNGOLWV4eYwaWVbJhLxjmTsRbG9hOjRIASOQxDawvt2yFliUHWgsrH+6QD+Qa8T9BSguOAa4wA7THL+kqc+/Nn6YApE3HyCdPYdGeEVGRMJD4vPuqMmU/fcUkxVyz+NJ3zaO22Tq5IxqGILwVQGk/aTACwPVU7ksORRkjmKWPqaPOObuxo62PXM5zOu4hHQ3LT5p3YvHLHuwRgcf3KwAb5J8ACoIjQ39TZLlZkbUQRCbh3L378gQ5uBhVV/AoKR5n7+vDdr52Aux54Cbt3ZCCiYVj+cIzCTyEvBdXK7lD0h+nKNsXAHxpwOQ24qUqypOw+on43UokQzBawTH4DOQs2vq1hS2Sw1sIaS6Vdn4xhWGOhjYU2JemgLbRh1say1j4pjLGstS3dZ+Fp/xhjbEndsjDW+oa9n+7B1tqSi9gO2D3WcjmcAkEoQPB5Nz6H5guPg3JKpA3FRRbiCgKw/G/PPZzLZd7Z0ZkP9fb2mVDYOfqLzX8b29o6z0xpmqoAIFw/9NPaSYqG2pSeOnEILVq+AX05F5mCJsdxOBQOixUrNuxBz6J3iAC0ttqAIP896SFaWlrs7373uwPjIZ5RyPZYR1HIc7MZN+f+DgBV3fOpwxFOHGHyeR6730hRX53C7x9cAllfA6NtfwCQCFBKMohgPQOTc9lk87B5F2wZ0hEsRDlzqmQ0gGkvF+5gC35w3MNf+STBUITShVnCAiWVqWRl+4vWWLLlhVzKxjXGwBhLWlsYbUrqk4U2lrSx8Mrk0QzPWHjaf67W7F+bfjWLfLXL+lKKuSRV/PMAMySBlSBSwt8ojLGskjG89OZGvLGqA19rmgnbmZZSsWUndlJq1GkHLl9+j1d0zW3ZosGOtl4vnkxFBHETANRNqbMCgIzGzuK8i+NnjqWc1lj89mZACOQ9y8OHVJm2jjR/8MGWxUBXnz29SeIj1ATiY0mQOXP8845F5JnREAli7UbDkhzoR1pb/7RVAJxB5DyE40C2aD839wD87j+WgCH8pU2CwQwhfMNBd/YCfT0YWaFw6IRaOnR8PaaNTCLJRZi2bthckYQSA4QYZFIMcuGW5QcNCmwQwGwyReiutH/pyED35ZitJTYGbA1Za8DWkvWlRkmKGD97xE9/ZEF+hNBonxg+Cfa6kOdLDtalNHdtSrf1Xl4v3xYxzFxSxZiZCnkXhZ483J4cvM40mXSBwEzG0xBVSVz9hyU4btZUjqZCsAaWY0mVk5GvEYAt2zsfymX6tu7uzIaN9iDAp8+e3awWt8w119/70mxL8mAFz550+Hj54PMrkHUtMq7B0PoKqkxGxSuvfkA9m9r+LPpVs48OPo6N42jO3Bbz5JNPhk12z6ldfT1QEkp7RQhj/wCADpw4u+adrDzFeBrxhkrhFj0sWrqRRGXS1yCISSrFJpNHPAR89Ysz8cWTZ9LUfYYjXi4vNQY7dvfghdfW4VcPv43XVncQ1VQBVNa1SlKkP8KHAXWK+7OvmAsunTi5msfWJmAYkErQtl6XH97QB4qFiQ0xE5EtedGEBRkmQBJnCi5pV/t1JQSEHMXViTCEFVBCsmA/0apoGQyCEoTBARkuSQm2fuvTkvHOpmyLlPqb6oJLh9eHML2xCp6rWcFi3Y4uPP3Odj8DRkl07Mni0de34OSjp+Kvj70nZWUcRjhNjRM/e/XS+y/pOO7i37ZmXVzW1tGrATmtq75yXFhizYZu94bOXo9OPWyM2dmbk6+v3oOQBOqrk9hndJ3Zsq1TvLrk/fenu7ueXg4Q0GoDgvw3A4M0b55ZiO4ZiKlxbTuzOupIJ58urutea18BwKvTzmcQjVWj6Jnx4+vFq+9tA5NEuf2nkJJNdxqHTmnEb288n6ZOHs3wvarkatOvPw0bVoNzTq/BOZ8/hH9x7yJ8955XIWpqCOU4wuAISbkwgstuKD9F3fTl+II503DSkeP7n/zmB2308HWvMEVDxMYSCwJb3x1mmaGkQC6r6ZSRUZy+31C4zBSWgjf0uHTDW52IRUPswlI+z2y0QW1YIR53kNe+/eSzeMAvMMhVTLaszlkLaw0TMXRfgZtmDccln5vcf45PLF6Np19aRaIiDqMNUyqOB15chQuPHQ8Zc2CtNRyK13an0ycCuM8UTavh/Hc7egxX19Q6WdYHFrI89aArn5tZV630gRNq5aNLt5IBsRNyMGOfRhDADz+5lDKdfT9/G8s9zJ6tsHix/iitt4+dilXuuxSNho6LhR0oAS8aJkSUeeKPi/9YkAA8oU6xQjGUZEGE1dt7CeEQLDOEEGTTOZo+qR7P/uUKTJ08ml1PwzMGggghJeEoiVDJX+96GgbApV/7FH7//WPIdnVD+NKinIhbNsZpIGmKMRC80OjMuNCGKVvwoA24O1cEjAdo02+oW21htYHVBmwsTKaI6Q1hnHn4MJx7xHA+47ChOG1aDbvZAuddjxKmiJOHOHTTrDq8cNZYnDIqivZMETAWRhtfDbMMo01JBTP9Now1lkuGOlntn3umaKAtkM570AbozXuA0fBD8ZaIgFy2iOVr2zBmaAW44DJJyS7JzxPA7pqdy43V72Rd63T09PHRMyZcevczK29btb2N50wbLl7d2E19rmXXCpw8cyxqq5J20aur1dvLN7z969M+/VeLZoHFiz9y9ekfO4LMmTPHAEDEEXONV4QUkDAumPAMAJw4a1bSkDqCmYnCjlizK4N8KVJOILBlhOHhD7d8FclUHK6rSUlJjpT00BOv4kvfvA2nnHcTrrz2fuza1Y6QowgMcj1DX246FBecOJlNTx8r0Z+tTqVFVLow+Rfr328sCbBfxyEEKQmSYIbrEYwBtAaXLtYYWGPYas3QHjIFza6x3FfQcI1FV8YjGE19XRmef1g9/+Xsffibs4diYkMUQmvyXE1GW9LasPYMtGfI0wZaa58c2kBrw0YbssYno7UG0AaCmJQAlCRSElAE8gMuxncoaE0UdvD2pi5qqIwRwBJkiaVzZN2YkxoWL27RYHompwltXT36i8dMP+T+17cOH10Xxa5eV3TkLLJFizOOHIdxI6qxYdNOfvDh1zhRnbzkG/dc4AErCR/BDo0fK4I0NzcLIuIPFi5olMC+npvnkGRHe8WOjq7cMgB4eZPYn4UztKQxUa6o/QInAEIKcDrLx8+exPtOGg1XGyK/+QH/8t7H+bRz7+A/P7OWHl2yla771Us4/LTrsG3bbpZSMBGzBfjyL81CWBoYa/2YhrWlxCgLsCmRxZTzOwCrQaU5H+UwIVkLeJ4fkdMG8DS4vGA9Q1ZrgushIkAhKSgVURSSAilFrAsaKBQREkwGQLqoYQEYz7B2NbTW0J6B1oY8T0N7/WTxieJpMlqz8TSM1sza+Odhy1mTg1JmrCmTxI8uCkJv3uPtfR6LkN+MDk64qqdAswBAOc6rW3d04usnHCCWbu6zq9sztiIRRtGCu7Mun37oKDp836FI92X17X98SRWK3m25D375Mjc1SaD1I9nd5GNlg8yfP5VaWgAZi06LhmWqu8Pm4mER6yP73i33PNBBAFwjZnI4BPgxOFkKZjBKla9wC5h72MR+N6yQCoDF7/7+Oon6oexUJlgzkdPo0KbNO3Hnfc/zz648G2B/Nxk3uh77jKjAe7sKUPEoBpI12A/4Wc0EAakkBCwZa/jDLmBmA3gupNEkSk5N1hqWABYSngEQEvyHN3diyeo9sNpAOAq9miHIAgUXMJYlAEXkJ+NbC6k1W8/As+Vcr3IlVn/GIsEY2JLKxcb64SSjCdbsvXuz9VUsY/zHypuAIGzZk/G/VibL0pGe0Ycy88NE05Z+5+ctXaPHjKq+6s5X7Ki6JDEs2vvymHfwcDrl0FHIF7W57q6nne1b2pfedumpP7jkkh75UYp7fLyN9EW+/RGOOgfEIwrJmBPLduiiA3tvqYSJtXRmsBiccT2QClIOdjdUJ/ttaykAozU8BlspybMES4JJW4hkEht3pEsBdoI2FkoKGt0Q5fe2ZKGVZBj2U7eEAJRkEQnBeho6rQFH+lKlP5G9fEZMgjW8bJbhsl+aGwkBiQgLa32BQ4xNnUXatKPgL06SQEgRJSLM3Wl4rt5rw8/nXZi+LLokIeS7r8llwHNdwNWAZ3zJxgxIQeRIFtq3f1B0fTLslTvAJRvE8F7qI/sVKX5xFAuQgIrEZhARMxeq1u0y9ty7X+PKihgcRbS7M8+nHdiI8z49ngva2ut/+YRcunxj54RxQ8685JITikCzwEe4+fXHiyBz5lgAcNh81ro67xXzvzXF4t3nXvmrVfgRkwFRWKoppe9b7BWfGJyFy7Z/GVig1LWwPyHRd0cJSZbBokS2UjYiA0BYMFAs8P6jKxEVAhZ+N5LtOY3tOzvRWBXDZ44Yg4bqGN94/+sfSusCtDZs97Tj0EkN2HdYNRFJbO0t8KL1HSiSgkzEYLSh4RHCqKokDBtIEtiZ15wtFjCmOoS6mP/TidJnGhOXmJkUbEOG3uv1YAGugKVxlQ7GV8URlwRYRsH16P1daX57Ry+MUhQKK0Yh79tDAwFPECxBe74NwhZg678AMw2k1VgiIhgW4/9w9x+G7ezCgh//bVVtxtWmIh6S29p6ed5BjfjGsRPIkuDb73oIjz2/wtaPqDlz3QstG9HUJNHa8pFuHPexIggR2bVP3hbO9rQ92JvPnnfISd9eD5RGGhCZUSP3q7JWDIU1fn+qvaJ6/ekhPDjQjVIe1EBgvFTsxPhwtjsPUs6Bvl7cfemZmDVjPKynIRyFi697GMtRwCO/PBt1DSm07+7Bjb95gdjX74n8fF04Crjj0rn41tlHAEr2n8/KNW248PbF/FJ7D6Fgcf5nJ3LL1w8j4xrIkORbH1yON97fiQeuPYm09vPoI44EM9N3Tt6Hv3PqZNq0tQfjr34RDTVxvHH5LB5RF/dbEQ0O+WtDS1bs4Ut/8xovbUsTjOtLiP6dBGxtiRRGs69m+d6sElkA3wYjAQuTK6QmHDLr0Z89tXH/lds7bE0yLDbv6cWXZgzFN0+cAA+Sb7j1IfP7v7+lqhsqz29/6frnMLtZobVFf9TX3L/cSPcr2/qLu4mb/8/OYeIJlxQnzT7vzn2P+9Z6XrBANjc3iymtrQwAhUK4ihmpQemxg1Nl+6v3QBgUTPtw0kh/aV+pZQKX4+MDZYZsAeOh4GkwQEX2E8NG14Tw4G1noq4hBU8bdPblCdZjhgEAFkKAGXTUzPH41pdn+wFAgNxSysiUferx8E+Oo+HkAtksrHEBgAvWMgPkaQMqST+hPvS1ST9KKMMSNpulkFvEiMbkh8lBAMhIgVnThuLZnx6HSRELpDOQbPbKmWFjAO35pLCGwQb+xZa+HwshBUxXD1/1wzNTz2wyBy18d7Otq4jQ7s4MLpozir9/+r5wwiH++e1/t3f++TWVqop9u+u1n/2em5pDmDPf/hfemA+vCcL/UJ26+tdLgUG6OMBo+d/XP7kZglpgecECiRUrmPoHu7AgEshxeCgLFfLHw8qBxVwmClsaIECpjQgzE7h0WuyHpGFpIN2qX9WnckK4n+FnSRAxAX4E2wJfO+tTSMQi0MbCUZJS8RDDLZZKB0tKCVuWUmLF6q147Nl3afSoWpxx0iGwglBwNapqknzOkSNx3T2vk4AdWNUAK0nU3p3l5R9s5WGNVdRQk/CdS1Jg0/ZO7unLY09nAXCLDO1h6fs7sGZLB23bk4FljyuUwBdO2J/r6yspX/RQURXHJSdOwoXzHyspmwMSxDfevZINYgA2DFOWIAaCQKazm8/78mdAI6fgmbe32ppUhDp7s/Tjkyfy2XMnoiuT4+9efR/ue/R9maxLXdr35k134Ljbwmi9pAi0/K9/6H+cKcJoaeF/C4L0/TBRJzwrEzfldu+6rCFeJbqHvhZzN83xN2EBANQCXZIs/q4xH/7UyxbYhc2zFVbMs9QCWybM+18Zd9i+xw5bRecAIlIq47OWQNYvAWdTymiCb/D2N9Hx00bKNRglPbtUNs6DEndLBeSlPCsikF/YZAeeIIBkPExE4GLepU07OrFqY7tfjFUipGWGIoGtW/fwUV+6DV1pALk0unsyuPDcY0oGPXj/0dVALo0Bu8BfuBURyc+/ux0Hn/M73HfVSfylU6dTUWuKScG3/+UN3PrICjg1VQRHYXt7Bode8Ri44JZsLkvo7uXWF9/FC/deCFWSQPuNq2HoHIzWJf9BuZal7ObVZS8WlSUIAbB9GT755MMQGzcFz7+3kxxHwbGa7vjSgThq3yFo7+615176G/nU4nVc01j5ja7Xf/5rTP+6g6cvKdZ/57mxFlQ5tUK+t3j+HIP5i3xDb/4cg3mtTm19fPTU2tjGxVhkgTmiJtcblZl4Xdvdx2z8xKpY3OyTMeS6v3Dc/P28ALJa9p5ExrwzrYA4tcBSCzS1QJdI0v8/+fs5uz+I/H0W3p3iSxHI0iKnBtrzXVRsL8pkKEb91kJ/dLsU4S4tkrLWVTqY+3vvMPr1a/RHxals0PPex5UlE5UXlTEGRMQPPPwKpp3wU0w58258ruUxIBzq1++tZRARr16/h7rSjNjIRojqerywdPNeRKhMhgBdBJcWbb8CaK2fgx+LUMnE6t9VheMQojGy4RBgfPKyo3xBqjVQLAJK0Ctvb6Oe7gw70n+BREIBXASXvVj9PSQYfpBQA6zJlyIMYgNkMzj48GkIjZmMZRvayHU9HlPh0G++PhNH7TuEP1i1RR995s3yqcVrMw3D60/ufP3nv+YpzSEsv8er/vbCmzVFlmoKP/5Be/EGEDFa5mq0zNUg4orGqqmaIq+t3uNWo6XFomWuLvaqAwuCFn9IVfykqlg2DDBoHoz3fe62zLIqgmzhx6HJsuB9j0ErQjfxLdnvRw6JCPd8AAVRjP9Ex72jVNh8TnvFQq656k60dr9GrbCZ9tD5EcFH0LHI1ozQ0Z7+BVxexL43sn/xD0gQtmBILoUI7OAeO6VGPKx5oOsI98uU0k5KZRertYywo2jFqk046/I/gysagXgc0lFk0sV++57ZH5YupQBJCW0AC4JS6kO7FhO0W5JoA5lfzJbhuQRRVgUH+Xm1Bgp5CC/sVyZ2ZDCkKoTZM4Zi/7G1PGpIClVhBSmBZEUMxlq/7oVBMN6ASeaTvhQE1T5JjPGtNNZgt4jwpP2gG0di9dY9ZFjgjMPG0Q+/cDAcR9q//H2xvbDlIaevYFaOHVX7hY2Lr/kAs5sjWNxSqPnmsydzKPpdFHpmNkQLq7q0rW84+754sWbkZUxOXdjmr8lZnZdChkRDTabigoWjOeJ8h91chIA8mpsF/sUj3f7lBGFGQQgML14qzmGrj5TgHPqiDUIVn2BH3kOe/ar+DrFruVM4aDOWZ5hw9u+WE780xVwWbEXRCie6AHbH/OmxcN/b1xVddAOA9azL0pYcsobBoiR7ykTxjcvymmLLsGwh/O4KGHBplmxz32vDZSlh+wniP7e8cI0xIDj84pJVYA5RKBWDq327pb96cNBaZrZga/rT4stqTenat82sJbZmQHqVndJW+8peiXS27LJmw9AekdWwnb244JiJuP7iY7iqJvEh28KXup6nIUPCPwHtokQS2NLnRfm9jOcT1fobixw+HvGaat6+dRtGVSb4yrMOx6lzJpGnPXvJj3+P2+9/TalU4tHZax7/wktrtxZOvPe9sU88vXoLAFipToebfbn7l8ct7fKb0aerLn7hb4JUg2W7y7XqkbgwX3UZrunuSSLsPA1gnZCqkdmEMX8+o6Xlk+3FEoSilDRCEn9LMH8WgrvckD1GgIfAEwVByDD4S7GbivcZg/etph6AJ25MTX2aPVFkE76p6vrOhUTgWu+DZhXjBjbcBwCu5xVhtb/YeZBLsux5KdWZlhektbbcIocBM0ilMP3HMwZUrPLu2p+MiH6e+Zu4NSClYO2HYy79vCqlyJfSUAYkHaGcA1y2dXyy8oAAAbO18N2unn97EHn8nd5jr7sXcydW4VfzT+WqmgTyRRcAkM3l+O331mHhK+8ily/0K1OWGdCuH90HYMuvaw375PBfF2DI6gYYwejeuB5HjqigP//wBJw6ZxLefn+dPeqUq8Tt976IRE3yx/q9208Z87dXRjQ90vWmSlQ1odV3phChEsxtaF6o0NzqVFz4chWDPiNs7vze246cZ1nv42oczkR78q6dCdgx6duOOIk990dgRPA/0Pn9X+86k4hqzUvULXyIFupCS8IBWwmQhdF5tvaWokh9xb1CPU2gz5HAOkgqjMS2JLFhOFIBgPf7CScqictNBzMTSQCIiWKR2ADWCp8kpRQJLndRK5GgrGKVipOYLYS17JOjnENl/J3V38WZ/VLYkvfLAtYMavpWsjGMKTc+4H5vGduSExhcUrH6vcj96ks/xbgUiGH2g3S816IFM2As+e5Xszc7jQvoInG6Fxecuj8DQG86h2g4hEeefp2mH/tjTP/CzTjx63egp7tvoCM9W//Y8mewdkCrs4ZhtO+UCIdguju4odCFn33pULp3/jwePrQKN96xgI84+Yf0+vLVu4cNSx2dWX7btZ9/YPuFRRFa7sSSBxf3inTwWkg1w7c55rkV/i4VMYVC0foBSBjDjrWsmaCstRnf5UJFYrj/Fl4sZkqRQBUzyP0BJ4TFSK3pZQu4JGgYQtFQ2PN62PK+iNDv2FONsHaINvGiw1Qt27s/n715mgHRfbrLQ6lNYS0zqLGRdxIbD4ADaxmCCf3Npgxg/cSnnnS+tBgMrPHHBcAaCBimsjFKFoI1s/EIABtrWQgxyHVsyh0++wOBdrAlP5D6Xn58QOiQ3/UT1oDY9gcQS1KhRLF+YvWrXj55te/tKjHDWl/6ECzguQxFNLKxuj80orWhn9z5GK/ZlgOqkogrFwTfqWCV8NU+U5KagySSTxTrf6qiB2k0fWrGBFzwxTk4YP9xePHVd3DL7Quw5LU1FtXVKhw1r+1Y/utFs5pfGWoZv/CMCSOXsYLYKat1tRc/81sOhb5decnCh0hFtxYK3asJzrMmkvxl5bdf3gHCbmb9JiH0i6jS7+Y1iYpvLboLbCYwUL13ZsQnT4JYANAcfspy6K9EYE1qjWV1T+QWdy1U+Fgh6FBifZJyxFaj5HnMfCQzdVjt3LFt/H5pk/cusKMnNIWnjH2Ft7VXu3lrnDCRILERANXku3rBpq/ctbZfvSm5KIk1wMD7q7b0G9ee5yESjWLK2HrY9jYIWJJkidnA9nTjsINGDSxeZjbaw662HkAM3m0t+qPPtkzIAYdAiRhUlgTGGma3yFISWHvwXA8AyNiyveN73MrqnS29AJdtAuunxpdIzgDgukUIa0BsoK2FhQGI4Lou9+U8OBVRkuxRMZ8tD7GB1WVVVJfJSWxLjgHrG+mcz2FYdRxnnXoEmk6bjayr+aqf/Bpf+Mp1WLJ8A8maJIgsjLGdQLNwhtXVu1or1/VcFkoQ/FEGU1tXOJ2/PG41eemjCFJYzx3tWmeJyaTPZsO9zGZoxPKJZHLrBOytF1W/sYmtPtVAjCXmhZLwU3z91+oTK0Goxf+14zdm7irfF/9Z/k0AbzJA9PP8UgCf8R/xAGAlgOcAXeJxK5iXP2H3vP49+9QDjt62w4vESLkutfdFEl9OUI/l5u09zp0jd4BRU27a6aedEGCJrNGMSATPv/we0n29JKUEW4NMtoCffv9sbN6yh5e8tR1QDqANPn/aQfjq2ccjnckSAEgpedfuDl65fg8hJNlfpH6rz/7YwSDJMeC54/7OvPlCEZMnDMXIxhC2rt/IQoLOPPGgUr24JWagrbMX0F5/8M6WXstftIPspNJOz8w0ekgl2449QDzBYL97SdF1qboigU/PGMu/+vULgBR8+HFTUVVdiULRo5By2PSrlqb0Fr6ap61vEY0ZP5qm7Teew7EIP/boQrzx+lto29XDSCYgImCjNUMwhCmuBVos4YwGCkWk6xaMZEBL1QcAdXVTLcDUdQe9DuBzH1oeXwKAvoH/Ly+Z4ovwn3eR40+uitUMgZUgaoVhBmE+ZH9gcGXJdbkAFvNBWAnCEccpuuTpIm//3Qi77e2XxAsPjnbfeEWLOBFcIM/OOUPv6tly7gknNFLLk7vDNXqVBu+P/jLYUiyDCNYwyViI163aiXvue4Qv+9Y5tGtPOywz6hvq+MkHr8HrSz/grt4+NNbVYuYhU6A962f7assVqSRu/c0j6O4sABFF1vrdtSz3974aiNQP1KoP/KYEKhZdHjasDs/96Xv0xtLVGD1mGB82fSJlcwVYa0EEvPHOWn9TKKs7puzZ5P6gXV8uVxLKROlMjs9pOgoH7TsGd//hGbzx9mocedgUWG3Ql8njmu+fQYceOA5GG3z2MzNLppGFZb8UF9wf9CS/PaklMODU16CiuoLXr1qNxes3orOjmxCKQlYkSsVdYACCjAspzRoAsEKOYxWGdYtWW4br2W5/qS8CMJfRzAJTS7/zivmMlvmMBRBoBTBlvh8xb14o0TJXo5n9NTFlEWFlO5eN/U92qknLoJwGP79Df/j+sod/wYImOW9ea5EzHzTC9j4n/v7j0cV3XtZUKRA2VvVkwtdV/ab49OHHXHDqKs+ZC+ASsnY5rPkCpMRAVLwUaiTB1miIygpcde2fMG5kA3/u5GOpu6cXmUwWQggceeSBJEmwtobSmTwTgFA4zPW1FXig9Sm69bfPs6ofBd3TzYZR6jfF5LsCyl2mbdlb5XvCSu0+jbFwwg7Wrt+K8eOG84RxwymfL1J3XxYAuKamgjZv3sEPPPE2oTLF2hhYBjxj2G/TY/ysAMfBs698gG+dfwJAxMWiC20s5hyxHy164z3+zR8fw6VfPxnhSJjz+QKkEJh3ypEUjURod1s7du7aw7W1NayNgRlEEMtcbjHERARk01iz9HVk+/oA6ZBIJJjZ/xwDSWtSQufzibhakQegWU11DWAtCVF0kS3YXQBQP7XUkLqFPhTHaAHmYe+F3zJX/+fP/TdIVvzflzTNYt4ZDxl+6bw6G658Fi/es4+3aqGHqjCFhVUFV75y69ofNDc3TUkY5fxSOnImAI4iv4SsC7AR/Yu13AGaSzXggpCXCcz76s/xk+vuglsscl1tFSorkrCG4RkNtuCqyhTVVFfAzefw0xt+iy9deg9ssrY8ngAxR0BJxfGIhAAo7Ij+cJvv5fKLjhwFCCERCQmuSMRw460P4sZfPADP9TjkKNRWJ1FbnaR1azbjC9+8A22FEBCOQAkBQeBU1IEgQthRgGaoVIKfXLwKv/zVAiTjYVRVJVBdlQQAjodDWPv2VnzriltRyOdQVZlEKhmDIOKt23biS1/+Ia9ZuxFVFQmKhBRFHAKMRkgBgohjsRAcRyESYnjtu5BzPaJoHBQKlTx+JX83ifKcRcDojXMOTG4GAI+xf8HzYABZ8DykC7YNAFpXfHRrPv7LDf0jSQ4GtYLFoUShIXtee0F1bTrM/cMXPaqOKqSLDBdeV7ZiRuOd3e8fduzXbo/GKy92veKOdgpPzj76gN5ZM2KDdeJDQGSVEyatjT8rsDzegP1GzWyZ0NnOI8fW4sRPHYDDZx2AEUPqAFIwxsPmbW14fflKPLXoA2zblgXqG0FSgSEJxsW+w2NcGZcwFlBSYFunweY+QRSJMZdGhXAhjwm1TA1JwcZaKKmwYlM3de3qxGGHjOLp+42FkAI7d/fg6VdWI6NjkFWVMEVNw5OWx9SFyBjDUgrs7vGwrsMSKcHseUD3bhy831BM22cIFAl09uXx5vvbsa0rD5vuw/BhMRwzawoSiRi6uvvw1Atvoas9j4NnjkVVXMEyI5PTeH9DF0Y0JFBfoUpFYYS2rjzWbO0FOU6pRUqpdSQRw3iobahFZ1unYeEomWu/37S/dHbjD1+qGzJ61GolqToSUmCi3p7O9n0++M7+e/zpicQBQf4pBFkgieYZ94nL/uyc0HKWe9MBHhU3OcyOFzIFp6cz8suqOwoXn3Dqt07s9UKPC1t0IVQo57qfWv7s3QtD1YcscMMVp8MYk6yokrlclgykX5tOwq/OK314ISWZXIGR7iNIAOEQ938tGgA5QEUVZDwOywLcP0MEQFEDWvtjoEkSwiEgGvMHfJaFMxug4BLc4sDiiDgQjiKbzjIKeb9cUYUYFSkIJ1xy3TLgeoyiW15YBCmAsMPlNBoCg/t6CblMOSGTEY2Awg4pQezlskBXJ+DlgUScho8ewRVVKfT2puG6HoSUgDXQbhEd7V1AwSuXhREcyQg76O9LXK4L0BqJiijVjmjgzW+tNRSLKllMX6h3P/+rcTetOjZeVfM0FdM6WVmpvGJhxRub79l/UCbux44gH7mCKV7QJIm+YHqvOPBsZ85XzzIrn/XQtV4hFbHC1aqYEb07ilU3MnbR4UWrNFuEwAxSsMb9NIBFDpuHPaObmC1Za1FRUcVdHW2gcMw3RkmUMp4IhsEiFiWRiKPU07m0KCSEkiAhYSFgWBCE8sklBADBIhkl6h+4I0pLtjyurZz3qyBikikepYEApW8dyaowSJS6ZRORZYItTeIEMygWIhFP9G9kzH67nnKQka2BSKVYJOMg+AVMxhqYQpG9XBokLY3bdwxPGDcC0USc05k8MpkCpZJxhrXo6ujErp1d6MsWCI7DMhLtT0kpp+H4zrlS2r0Q4Fyehs+ayh3b2wAiSW6uGEmlFmV2A9YJfcolBzDQlU5YFQr5VWhpsU0LWLZ+hCbXfmwJws0QaFpgdx5AdaFph96C2AhrljVLYgI0W0Ws8i49ue89u7cyg4onbX3OFEbtViHZyMaAiY4DcGWt7Xhym1YdHE7W5vq6uW7yAdTb08HGrzQsDUvm8kwPWBBbv1uzTx5BBAg2XGr6SSVi+NLDnwtCgiyX5ofwoErEgeGZ5SE8sOUAF5VmKEi/gt6UU7TK89U/NEuEy6VW/Q1RCBAgv8FXebS6ArOALhYYmQxBF1BfE8X06VOwz+QxHE8m0dGTRVdPGqmUQigUws5tO2jz5m3c3ZfzXdqhiB+HKdfA8ECfiYHgHBM8g1BVnGumTsLaV96yiMYlCt1vZdY+swazm1XRiuNMPo8wSQIJaM+8BQBtdR/fceMfLQkyFUQkbO4y+aPIjEPr4G3zsHOFw4KZXT9VnVg+wTB0+/HjQ8uffjy379yLFjGpL1jjGqmc/ff91IX7f/Di3e+FUtV/98L0NdZFk8um1dCxk7Bt1XugeKW/PVK5xJxL/UpKC1wIX1WBKI9/9tMyqDyNaa9ZCGV33IdnFe59m8TAWivXvPtO1fKxJbIO7hpP5TEKjME5YOy3+CIIGAPmdI6QT3M8LnDI9GF85MzJGDduODQk9nSm0ZcpUEVFnAUsVnywnlas2oDOniygFCGa6A/fDBobSv6lv9DML4URAtzZwePO+jzat+4hm82zCCcgrPewBVD9qVOnuzK0X7FQsJGIdIrFAtJWvAYA9e2tHBDkn2CYE8H0XRyvU1XyfMSr2fZslDbbxeQCUEa4ReaQF3qX4HFz8kAG1kNDtHoWZ0i2xnFU2Gp9JoD3oiF5t+dmv4JwTHRsXc9TjjyR2rZt4KKbJ6gwY/AkWNjStNrBZbkDVYADEz/KZbh2QEL0J1YNmglC1k/L3GuiDvXn2gyailvO3KLBW/ZAkuOA7i9Kg3e1YbbpLCGTZhWxmDGpgY+ZNQOHTJ+EiqoK9GWL6OzOAIbRUJsir5Dl11/7AG+8sxZdvXkgHAYlKspZxAOZu+UqwkFZ/XuVHxc9RBqqMOLQGVj8k+sZyUrJhXReRsN/0wDraOUXhIqTLRa9WDQS8gr5tm43/xYAtDY12YAg/13MhwSguaJ4klNdnbImowVZaY0CZcEyzMJqythouBvIYv6UVt0CUG9fzdMKHVsTETXCmiIz4YvjDznr+g1L739bVhz4lA4lTrQ6r/dsW6fGTJuF1S8/CUqEiK0tJewNmijFJbIQAJYoBxj9fK6BQbbon1PL5Qwagl9Z4S922z+is3+4iN+fnQfaWpcbQvB/EiRmMIFJEJgkQWvLNpsnm80whSwOHlfLxx22P+YePgWjRg+BZxjtXRnkCy6iEQf1VXF67/21/OzCt/i1dzchmzNANAqqrPEdUrZ8zqVOJRDlmNGgphYDOWUkJbh3F+13wXd4z4qVVNzTpalhmBL57OPFrS9srLn8laRL1FTMpREmolgswel038tdl0zsa2pi2UofT/vjo0WQqaVePUoeD+RZ5PYwKiOwTgI2B1giwHDIK2RD5UNmz26Wixe35BKzv/mrKKnryBSKjhMdGYrFT2XgjxFhr896uRM4EhPt61dw/dgpaBg/lfesXw1KVILZ+gsbjFJ5bn/AGjSIAEQYaOBgGeXDUJYUzP1BSRLlxVcea15KYDdle4X6DQxfgJTnjYBKNIIgMtrC5LJAPg84hIPH1fBnjzoAxxyxDyZPGAERUujsyaIvU4AUEqlkFOm+Przw/Lt4auG7/N6GPQArIJEkUSWZIfxUFbKAKKlPXPJY+Q+UJMnAkGqw9U+5twd1B+3L9QfNpOcu/gajskbAy0FJebcBkE/Vfd6GksOL6U5TXxEiw6B8sfAkALRN+fjaHx8pgtAXYBZgSshi80HIZ8h0bhGycigwZDiKK1aR48AkJIck6/HM2Ix5oMWLW/xcC3i/KRbs9yIOVQgYjoRC35kypemBVStbX6WqQ56AE/ssC6m3vPWymjz3VE537EIumweFo8xsUNr50b+zl703/SbqXu1/6ENjcgbEConB0fsS0Yj21tfK9wPERETEQhAsEVvXI5PJMdwih2MSh+xTi+MOOwhHH7EvDpg6EuFIhHqzOe5N50GeQTwWhTUGb765Gg8/sxTPv7YGXd1FIBoHKhsghARby/1OAmFpoMTeDpZe1J/Gy+UdolRi6VlI5eLg71yOdY/9HW57r6H64Ypyna+cfNQ3XmprO0y9KtQl1nMhBHFVNKwy6d5sPtP3LAAsxnwbEOS/a38Aghi2pmbPGKNpJFsL3rxUoGEWwtNGIvNiBJQtskwQshpnRgnPLfs6BACvqWmBbG2d17Hfpy68k2XoKuJiMRKOHUDD6s/klfhjyhavShezx3IkLjJtO+yejSvFxDmn8PtP/JmMVgzl+ImzRICwBFsyHcr1ErZkhItBk6XK/BGMvQb78aBhtywGk4vKqpUQxCQEERG0tcx5j2whD1iN6sowDj90GJ145CSee9gkTJwwjADBGgbpdAEZN8vRiIOKRASrVm/Bk88vw6MvvIt313UArAgVKZZDIlQuYrQAIAfX5NMAS/ttHBokNUrXpcHsRALcuxvTLruUrJW84e8PM1XVEbQLciLXtrbOM6GrVp5qncSBNttrahMOQvEE53q6F+74wbTtaFog0TLPBAT5b6K1CYRWwFM9QzmrFDUqw5veEnbUUDi1cSSOOQTp1pdkjyIbV/bMzJdjv0zck3tr2dfhHHzPPA00i3yo6ybyvHNjjhjO1rNCqeYps5v+Y9Xi1ndU6oA7rI18lyJxb/s7r4iKYWMx8agTedWLj4BEBXyzmQGr/qEfY/9/tt9xRT4xBt/HpdgKl7pnEQMWRD4RSAgmIUhbC1vwgHyB4XoQUYFJI6v5yAOn4vgjpuDQg8ZyQ2Nt//sW3CILIRBSDqqScdq8ZSe3vvgWHnp2OV55ZwvyaU1IVIDqhrOQ0m8mP+A8KGUX27Kd5KuH/t2DJKClvSob2e+BRVISd+7hsZ89BmOPO51f+tEFMJ40FA8pFLpfNBc8/+zsRfPVa474MRsPsBY1UUV5zeQZ80cAmD2lbq9OCwFB/psoeEamOwnV4wS4mId5aynErOlIzKyH1z4V+RdWcHgIIlIW7s98PfapxD25Xfx1OHPWgBc/fUffQcdedDlE6K++FImPEaLucgaaR6lMy0Y3fIINpyaxds2Glx+T+530ZR53+DG04ZXnGNGKUuBb+3p7vxQZrBf1+1lpwLzoDxISSDCRYEEEgiAmYmMts6uBfBHQHiOiMLohSgcfOhqzD5mMo2buQ1MmNLByIgAMAA+FQgbKCUHJEEdCYfT19uG515bRg4+9xs8sWYP29iIQiQLJOpIVYTAkWxAZlGKUZXWJ/Ok5/SZO2Rs30L29XGvOg8qTGdYQSWLu7uT6aePpwIt/jA2P/Znb3nwPVDOE4GZNRIof5VvIvv7jd8+3kcqDuK9LV8QdEYvHKJ3u2VpwnCcB0OL5cwxaAoL8805miMp17LAYmgdRSIK3b4F+O0xqv1FcdeIYqLgUvc+uMJVRM0mI/KLM5RVn0o19bwEtuO2448LfefquBQcd/+0vpKKxz7OXcx3pXHHw0d94eNkLv3o7VR0/N+06L3M4KnNdbXb9y4+JiXNPY7KaNry2CBxJMUkitrqsTmGQhGAQ+322SDKR9TlBEgQBJvZrObRhU/T8FBFYElGHRzdW4MBZY+nIg/fhw2ZMwr6ThnEsGgGQBnQ3u7mtyOWjCMeqIFUCkQgo09fHr7zxNv721FI8+9pabNuZZogQkEyRHFYPUCm6T4L7g5I82C2LAadCOXlywACn/lLgUgJn/8WakseqF1Vja+iQK67n7o1r6P0//I4oVaeZhJJs7srvev6N4ZcuqN4lIs0ml2ECqLEiYj0ZVVZnf7vromG52c0L1WIi/TEXIB8ND0O5MfSWCyuq1r3Zt37CDFE9cixsoc8KyjHT6BEI7TcSqErC3ZJD9rm1NrxttyRC1kZwTdepw28bOW9nHgA+fcaFQ92C83ZY2VprIFxt3vXa2w574/XWvFOx33e8cM0vWDkusmlnyL4H05hDj+WOdW9j/esvwsoIyAn7epSQICFAopx7JcAQZLnU30AbwDWANj5xIoJrqxKYNK4BB04ehUOmT+ID9x1L40Y1IBIOA+gkFLay7d2DQtEFVAqx6vFAZDgAoLe3D6++sRKPPPc2PfPqSt6yvZcAh5FKQsTiIBmChSAmWYrkl4M1gwq0yhWUtmRgW0tgXWoQYQba+PgNHgAuDfFh7c8xEYK5tw+pxigObb6RZKqGX7vyAvRs6rRUUSlQTG9NVqYO6lvZ2uV8/63bdaLuYu7r0NVVcTF8SBV6csW+Qm/XpLYr92sr9TbmgCD/JCxogpzXCvPyHPkAPHPG5FnkVSVYFfIEUWBQdQJqykjIkY1ANEbFjb1Gv7Ndxts7kOvIrkTe/sZdhUeq1mJTZMZPjzqgoe+5CLIIRSIhN5/91eInfn2hFECo8oA/u5G6syBY21xajTzwMB5+0KeQ3rkBa156BgXXEGSMoUtuX13aeG1J3oYkEglFjbVxHj+qBpMnDMd+U8Zg0qSRmDC6gWqrKhjwAL0H6F4L7lxNxfQONiJKqnoKwg3TGbFJAAQ6O3ux+NV38PBzb2Hh0vXYvitTIkWKRDwBISVbvwgY8NM3GHt1bsWg8l5gr/T+8m1bHntgCFazP9JA+6TwbxOshq9WdVHlyCoc/L2fcGTYeHr7lsuxY/Fypuo6w1qrEBdPdHc8/WTi0iWzc7HqF62bY8GQ+4yt0yZWpTK9XdftvGTklVjAEvPI4BOAjxxBXj1azdAFvdQF9AEzSFQlmQoFv1eacAhyaA2J4UNYjKgHkjG2BWPFnj6Fjj64e7IZw6E3o8PTD/3g1Vlf2tiWOqQ7w8WcToZ39/J5G5fc9gcAgJy1AOHo6ZBske8V1QfMwpCph8HrbeM9779ExHk0VodQmXIwYkgEdbUJjB5Rg7GjqzF8+HCMGDoUNdXVCMfD/mLLdgKdGwgdK6E718D0bYQlzZQcCWfYYZAj5wCpGQAivHV7J7340nJ6cuE7vPitjWhrywHCISRTEPEEhArBkmJbJgQNdsVi0KDQQXEaO6jdav+0q7LUMOx3RrRcIkNprJpHfjsff4QBd7Zx3dThdMC350PVjsaaP7TwxoefI6pp9JjZoULvbdz2wndqzns42VM7ZpkhMRGZtBk2qo6q66rQnc512Uxm0s4fTu4qJShwQJB/tqpV6rX7wpE0P0rc3FWAO3ky1MhhEAYElmDhACLskEglgaoqRlUKoippEQkzSCp/aI0LFLKcKwruzRJ6smEUtHL3H11YLB3OdXRz7Lk3xTHV1SE4jiIwIVJdj4pkBBWpMIekoOrKFJQTBeIVgHUIHoB0HujpZHR1wva2w6Q3gjMbCfk231saD0PU7cfOyM8AEz8LpA6GhUMrV2/lZ55fiicXLcfSFduR6dWEUBxIJFhEY0TSgZUOmJSfTFnOzdor3lIaLz0wNLSU+lI2sLncrqjfE1UaAef/X65lL0kMGA2CYTaW0L2bR809GJPO+wFRrBpr77+BNz70FFFVrWaQEl5myYiJs47esriloC557T4drfoSett0IpVQ4yYM0RmRULnu9kt2XTb29k+S9PjIEQQAuAmSWmGePZJuThJ/d2ca3NhIZtI+kJU1AEIK1gkBYYcoHGIKOeUxAoAQzEIyhGIIR8mQZEQUQRJDCkIoWgp8W38/NuWuvwpwmVEgQoEYRQs3nYPNZWFzeaCYJmFycGQGgiwYgFcEDIFVdQo08ig4k08Exn0KiExET0bjzeUf4OkX3sBzi9/Gik0dsAUiRBOMZIpkJApIBxaSWTqlNPr+DGAaSGocRIz/bJRDvwQpN6EzpUpGM9CVvWx3cD85GMbzi7lyWQjdS/udcRqGnvAVeJqx7v4beMsTLxBV1WsmVsLLbQlFo0cWNjyyTX1z4XdMrP4X3NuupRRq4n5jDEcSMtPb9+64no0HL8Ycixbaa5pWQJD/B+e0oAliXivMc4erHzhkWjyXQzmGGTKceNR4KWpGOCQrIr67U4Rg2e9O4venLYLzeSDvwnoG0AwLARJg8tiWEseF1hAw/hBOZhAZMOlSGEQCjgIJx1+hmoGiC8p6QJ4lRPW+HJ9wNKoPPgGYMB1WVWLDlg5e9PIyen7hUry6bC127Or1iRdLEuJJqHAYLBy2QoGFAkiVsoWpZFvQoGTHQZnAPCg3igcF9PqbZzMPUqtKg24090sLNqXbfrM5gvGjiF1tVDE0xfuefwEqph2LbNdOrPnDTdj9yjKiqhrDRJLcfLfk/Gf07sXLQhc8c7oXqW1FIau5kJOjpo5BvLrSZDwIne07cuf3JixBE0u0fnKkx0eVIHupWy8e4UwnmJ8aa483HpC3QKJamsbxjq0fH6VUQ0SE4w7BkYCxflVczicIXA1b1P79GGi0KHz/DxHKqoyfGmKspWLecj4N9PUB6SyQNwqmah/EJ8xE7bTZqJt2OEKNo7E7U8DStz7AwkVv0OJX3+EP1u+Cl2YgFAPiCYhoFEIqWBECC4dYKJaOAxKKQMTacH8KvXQUiERpBAFBSll2UJX7ipI/19wOkIZ50Eg0HuSpKhnj/X11dalBnd9RktNpwGYw7ujDafznz4eoGYXOVUux5ne3onfDLlBFhWGQJONmpDAn6G3PvBw5//GjisnGp9grRtDbg7qxw0T96CFeFjHHTXfdsPM7o37wSVOtPvIEGWy4A8Dzs+RcKexXDOMYGK63upQOGCOEKh3EaxyTqJQcizGHlYEiA8XWnwprmQhC+glPzMazcIsWhSwomwbn0rC5AjjnAsVQtZQ1Y6hi4gweMv0oDJ1xBEKNQ9Cbz2Pluk388ivLafGr7+LNt9aiuy0HUAiIJfxu7uEIQAIWAiwcggwxpON7oKRkZAr+wEwhgKpUSS0kQqYAeBpIxfyfpDfLe0kMIQnxCMiRzMbsbaijv3skDbIzfG+VcUGlkivOZYFsD+r2GYF95p1FldM+jUI2w7sW/pXW/vUBeJ4ExeOaLSsybpcgOs3seGKR+trjs0y4/glYXcm9XSbVUCNHTR2jsyas8rnMsl3R4bNQBYt5sP8wjDEgyL8kRlLK4fB30zeOTtZ053JHMuxRBnSQ8Xgfa7guJCAVBtKfhCRI6Y8XMGyR7oXVABmAPAAcjsJJNSI1fAJqphyE1Jh9UDV2CqrHjeVobS3nraVVazfilZdexytL12Ddlm6sWb0W+Z3tQCQBVNWSjEZBJGFJMZMEC0WQDiCUX6MuJEAKQkrYTBYnHzmWZ00fh96+PG5+4A24ToSQLfCXj98XkyY04Nb7XwWEwjdPnwFrGY4SpF2Pd+zuwuOvrMGOriJRNMR++WN51HNpPjsz9xvgVnOpEzxxNgvk+rhyeBXGH38CGo76HDiaQveqN2jj3/6APW+vABIVICk9hnTIy22WSjfpbc8vU+c9OdukGh6Bdiu4p9PEK1NyzAETTNGQyGn0UDF9yPbLJqxHM4uPQouef0uCDJYmAFCWKOXTX9ZUWZHp9oZq6w13rK13PTOCjRUCQkkpQ66rtagf0VB19DnfcCqqTGToaErV1Ivk0BFWR5JUdMKZ2lT8lW6LVTqX8R740yNXvPr621j21mq9eUubQtZlRGOoGz8JdWP3ITaG27euQ8eunQCFCPFKJicMkPIbOshB5bl+RSIRCKFCmtc+dSVGjmwEABzzpZvxwtt7wIUCvfKnC/nwwyZj/xOugZISbz32w4E4Rwm7dnbS4WfezJu7iiBHDfTOLTfBZot+UrgukOlj2CyqRzVi7Ny5GDL7ZKKKKu5Ztwpbn3sI2xYuJOMSUzLOzGzBUgmdfSkcF2fl1z+9PfT1Z5u8aPXvYXScezpNNBmXow+YwIaFybMiL9N50u7LJz31SVWtPpKpJv8VysRggFqbIOraQIsWsz24tbsXQC+AVXsfUU7SEwDtxIb7ryoKi0t27djpLt/e7qxf9g66ejKcyXm6e+euW//jdz961j+uYjmcib9DKplAospTKVLWGrRvX49sbyc3TNgXow6eg+HGw+41H2DP1m3gbBaIVhCicRbC980y/M4MShJ0dy/mHDEKI0c24u9PvIrjjp6BC5oO4+eX/IlAknv6ctDakvGKbLSA1hYvLn6bz7rkVyAm3NLyRZx9+hw+7vAJuPvPS0jWVrC1BgTrFw4TM3sucaYPKKY5lFAYevAkGnX0Z1B9wOFsnTC6Vr/P2++7Aztef43cviKQSDGFYJihyLIQpvces+vFi/KAEd9ceokbCt9KXhbc1WmjqYQcuf94dg2M6ySUSXdcuPvySU+hmRXmffzTST4RBBkk8hiDpEiplpVam0B1bf8oEddmLC1fbjGuMvydkfudEWp3wxfGIsKLRCKqproC48cOq2oYNfaZS6558Ee3/fiM66XobR09rn7jls7sHzTEvtoYvzlwKCpy2QxvemsJ7dm4modMnoYxhx+NCccm0LV7C3atWMHd29tg+xgIhYFwBJCCmBSjkMZXTjsMAPC95ntRU5XCSZ+ZTnW1f6X2rb2spIBSgmE1iASUErCW0dWZQVV1Eql4BACQy+UI1mMYF/A0uFhgzmYBGApXx3jIIftgzMzpqNlvBpzaRs60d9H2V5/DjldfxJ73V8JkXEI8yVQRYbbGMgsldLFTCn2pt+vFPw1vWhDdNXz8XSYU/zJlOy339iJZWyWGTRnDnmFTlAnlpbt+uOe7Y36Fhaww95NNjo8lQf5Twvik+S+f1tzcLFpaWi4KTTpfeir+9aE1CS2IxNqNOzlX9Hi/SeOv+8FNf5+04Y13vtna2rJ80qSj56xvz95oVPg8FgJg9qAcBRKcy6SxYcmL2PzWEq4ZOxEN0w7ClJM/A9J5FLdvp471W3n3njTyRcsmW0TDkAhO+swhWLdhG/KZPix5cwWOmrUfPnfURP7tHc/4XYQAwGrfgwXg6LkHIbvhjyhqDxWpOJ57cRkeeXYZUzIM4xYorpgbh6cwYt+DULvfVE4NHwF2Euhu68KWJYuw66030bl2Hee7esl3JMSYKiPM1mpmdshaQabwsMN9lxZ3vbE5etmrM3Y61b9i5RyE3nbNmYysGlJHDeOHWte1phBKOrqv68dt3xvzMzQv/Lcgx8fKBvlnfNbm5mb6SUuLpdFnXR1OVbaMH1Zpo9EQsgWX6msqzYxp+6h4RC3zipnzr7ls3vuCgFjtrNNyVtxoQ4kxIGYwGRJCgvzOpvBcwHWBcBih6hpUVFcjEpVI9xaRyTPp9i5c9OUj+M4bvv0PJ/TaspWYdeSlePqx63Dsp6fTvnMuZSLC+wtvwdvvr8eLi9/EZd86E+s3bMN+c76NAsUhkjFYT1NV3OEhDUlQKo58oYh0ezf62vagmM4ArgakA4QjoJDy/cLGWhApQEDq9DpBuMrb+cJfCUD4h+9cbZzojwyLsO3r1CgUZOPQOqpqqLK5omEvlJKm0PejPZeOuB7NrNBC5pMUDAwIstfnbRJAq1ETz7mQVPjOUUOrqaEmpXNFrcIhxztk2gRnxJCqHkH43mXnffpeANh/7DH1q3qzV2oRvpBV1IFgLjnEJJWMcgb5/aoME1gwQiFQKERId/Mbj1+HGdOn4uIrbkFbRw/IWFxz9QUYP3YExh50Lm5s/hpOO+UI7Dv7W2CWWPHSbXj86ddx0vEX8b33/5TO/+KJ+P0Dz+L8i++EqKnyG7ppSygUGV4R/caOkoAkf4SbX9vht58noQBA6EK7IrqzfufTP98O5FM/eu/gfChyO4fihyHXA50vmBBYDh1SxZFE1OSKrFySbIrZb7dfPu6XJXLof6cFo/7NCMJAq8HsZqUXt9wdmnDW1g3b+P5c0VaMG1blGQjnpTdXmcnjh1XOnDb+t/c+tOSYns72H1/2tVPWA7ikYfiR93cWcpcbqU5jFVEgBhvjgYwsp8RTSDBIQEiC6evlQw8ahRnTJ+Lttz/AL+96AgjHCJ09GD9uJF9z1fk446RDUMj1AdAoD+0Eawo5gmX1MPru/D9gxv7j+bwzP0MrVm/Czb96CjIVh4UFRSUQjZRnvLPfSd6AAe23FxISRBC62Enwfhfp23hTNruxre/mrdUV+eL1LEMXKsiQl+3VRmtZUxETdbVJ9ozVGe04HnSPzqfP7bxiwqP/juT4d5QgA5g9W2HxYh0/8ML9sznvT4l4fP9Jo+t0KhUXPek8EvGInT1jsho3LNUVjoR+vnDxW7+654YLegGgbsTsI3oLfJGm0Kk2FI2UVrUppYwIkCAiQawNV6UcaqiKcHdvHu19mqTjMBumkLQ8sjGJbM5CW4OKZAibdmYBMMYOTSCd1djeVSBojaqk4vrqOEg6WL21uzQQiDEwurd/MikDUCACGQ1h8uukVL93dqy7N4uNbaMWcsQu33iRS85lRsWGepluuK5npCBZl4ogGnFszjXshiqkKWSWUTF7zu4f7LPq35Uc/94EGUSSfWadn1zbgduEipw3ZmgVRg2r0R5DZvOe2Wd0vZp9yGTUV0ZWK0G3LHry3b/cfPM5WQAYMfmkqW1p92ztmc9b4Uxk6ZT7Ivi9dYgArQU8JigBP9MYfmqLBVDUfkNqQX46TNhhwBIKxo+hhASTIGLNvl0BZkR8mwL+SBIGcalTtgBZCzLFjCD7ghD6j+72F/8OALNe4WT3u9susBAX2VByjJfrQ7FY1K42MuIoikcUa4YpIKQ0KViv8MvItte+v/0X8/Kf9DhHQJD/XzQLf3QYoKZc8GXP8I0VqWTthBHVpq6uEtm8RwzYA6eMUofsOwr1VZE1ISV/s2nLzvvPmzd3NwCMGjUqkrETj8kZPt0jOcdAjWRR7ozOEMTMlgyXa9pBfgaYP8+21Oaa+od8lmeFWmsZREz+DDew30fFd3OV7iHrQbBpE7BLhPYeL+558TEAbQBw2IPpfb1s7jwWOIOd+FCdz6JYLGhrrRB+Rwl2DducZmFjVWQKuXXQ+cs6Lx/3mP/VfHIj5AFB/i+N96rp3x7ZnS1eC6Kzh9RWYvK4ITqViou+nAslye43cbg6eN/RaKgK7a6rTPxHJKT+MmF0w5KBlzo02ji+9pBssfgpz8NMTWKKFXIEkwJTqd8vf2gaAA2aYzR4bFu5+2IpL4uYQbZoYO1OSbxSSLFU59Ivms5XX0VpsOMZy3lox+q2z3tAk2dwBIcSwstnYDxXlyZMS2PBfa6xadeCQjHJxtNs7K3I7PppV8uhfb7U+GTmVgUE+e+gqUmitdUQgOgBF52QK5qfqHBi+pihldhnZJ2OJ2MiV9QQguzIoTVq+tTRGD0kgTGNlW9VJsPPOJKejEajS4lo8Exvp3LY3CmkQlO0CO2jjRkDNnWe5zYKFaq0jJQ1VvqNtCSDwARhhKKsNaZHEG0l2N0wejW0XuV2vLsK6N1UfnEhBb74vNm3r7PjeM+zx2vQTBFNxjzXg5vLwDJrJYVgy9SX1+jKa5v2DBkn4TdxNO6TrHNX9/5w8nIA+HdXqQKC/P87ugiYJ4BW09zcrK59PP01XfC+54SjY8cOrcI+o+t1bU2KNIOKrmdjUUdOGjuUDpw8EsNrI6hJRjbHo6HlsGYpMy1NJCIriajtv3hDWfImltoy9l/+YZEKKXBVj6nf/EpmSi6Xm2khZljGAQYYJ6MpaM+DW8hCa62JBBSRLHgWHZki78kZm9WsKJyEshrCuK+wKdzQ86Mpjw8QI5AaAUH+98WJBFoNAIw/rjm1eU/2G1rbb1I4OnJETQxTxtTbUSNqbDwWIc+vN7HJZESObKwWE0c1YkRjBZIRgbDkdEiprYbNFu2ZrQyx0WPus4a3hqPx3qKC11dEscsD92Uhdma9UNZ1VHe6ryad18MLnttY9DBGCzmOQUM9zUOtEw1DhWCtRbFYgHaLDJBWAiQA6RlGb9bF7l7X7Mx4lIcjnWgM0s0aMJ4WxLf3/Wjis/12BoB/d1sjIMj/7ffTtECUxw+P/fTPKrb29Z6tXe8rUJEDq6sqMGFYBaaOrdWjh1RwPB4VKiwhSHAs4nB1KirqqpNyaF0FGqpjiJVMDQ0ga4CsC/TkDDozRfQVLXpdRo8rkDMCRRZwWaBoGAXNKHoGrqfhuUW41u9JJ4WAEBDEINcz6Msbuzvt8u6eAnV7QtpwDA4xhHU3STZ/E677556W/d8r2TqE1laBefMCdSogyD+XKNzMIrHomk9ljT0THh8vwrEhQ2tTmDC0AhOGJXnCqBo9cWQ1GmviIpmIIB51EA057DiSmYmL2lLONSLnMWU9RlfeULrI6HOZ055PCNcyFzxmzb6XVzORYT+G71qg4Flk85q7My63ZTy0Z7VKswMtHCjWkNbdrYCF0pgHw5kdL+y5+dhsv8RY2Ur/EzPHA4L8mxGFAOz7xbuq1uzuO9r1cDyUMwfSGZtMVWBkfQLjGxKYMqICU0ZXmwnDKuyo+jiSsRApJci1jLRrqbfI6Mpb9BUM+lyLdBHIa0u+1LCcdZn7Cob7chrdeY3OnKbOjCe7XULWCLikAAKUl9NKiBWC+SVY84zwsKT3Z/t3D3izFyr4TRUCVSogyL+CKE0CaMJgspx+85LoC6+v2K9H41Dr8ixAHgghRyGWCjupJOpTUdRWRjGkIoxIWCEWEpACKLKAZxl5w0i7hKJh5DWQ9hg5D8haAQ8ChhlsDEjnIYl2S4GNDrCc2CxzwG92XzN91V4W9gL2YyaB8R0Q5H/U69XU6lsXg9QWAcAwq1EXPzoi49KEPpYTjVKjGTQMoBEgVQUhayBEtJwzBSKGVAzBIKKiILRL5qJQcodD2CmI1ktgnRV2AxV4S/cNB/f+w+k0L1SYOofRBPtJad4WEOSTJlnaphDqp/KH9fzBoz81M825dVHF1lwkbLKOYKc0AtdjzruG60y325R6raelpeV/rRIxE+YvKjUF++T1pAoI8u/w/TY3E1ZOJUyp87/rle2MBU3/Z7t7MwtgkS+lps5hrACjBRyoTQFBPuHf/aBe1PPnU+l60Oie/olQAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAT6q+P8ASAp6k8tHFqMAAAAASUVORK5CYII=";
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('.orbital-logo').forEach(function(img) {
+    img.src = ORBITAL_LOGO_SRC;
+  });
+});
+</script>
+
+<!-- ═══════════════════════════════════════
+     LANDING PAGE VIEW
+═══════════════════════════════════════ -->
+<div id="view-landing">
+
+
+<!-- ── NAV ── -->
+<nav>
+  <div style="display:flex;align-items:center;gap:14px;">
+    <img src="" alt="Orbital Air" class="nav-logo-img orbital-logo" />
+    <div>
+      <div class="nav-logo">ORBITAL<span>AIR</span></div>
+      <div class="nav-slogan">Where comfort surrounds you.</div>
+    </div>
+  </div>
+  <a href="tel:5045543704" class="nav-phone">504-554-3704</a>
+</nav>
+
+<!-- ══════════════════════════════════════════
+  SECTION 1 — HERO
+══════════════════════════════════════════ -->
+<section id="hero">
+  <div class="orb orb-blue" style="top:-200px;right:-150px;"></div>
+  <div class="orb orb-orange" style="bottom:-100px;left:-200px;"></div>
+  <div class="container">
+    <span class="hero-eyebrow reveal">Free Homeowner Guide</span>
+    <h1 class="hero-headline reveal reveal-delay-1">
+      Stay <span class="hl-blue">Cool.</span><br>
+      Spend <span class="hl-orange">Less.</span><br>
+      Avoid the<br>Breakdown.
+    </h1>
+    <p class="hero-sub reveal reveal-delay-2">
+      Download Orbital Air's Summer AC Survival Checklist to catch warning signs early, improve comfort, and protect your home before small AC issues turn into expensive repairs.
+    </p>
+    <div class="hero-ctas reveal reveal-delay-3">
+      <a href="#form-section" class="btn-primary">Get The Free Checklist</a>
+      <a href="tel:5045543704" class="btn-secondary">Call 504-554-3704</a>
+    </div>
+    <p class="hero-microcopy reveal reveal-delay-4">Fast, simple, homeowner-friendly. Built for real summer heat.</p>
+    <p class="reveal reveal-delay-4" style="font-size:0.82rem;font-style:italic;color:var(--muted);margin-top:8px;letter-spacing:0.5px;">Where comfort surrounds you.</p>
+    <div class="badge-strip reveal reveal-delay-4">
+      <div class="badge">Free Summer Checklist</div>
+      <div class="badge">Homeowner Friendly</div>
+      <div class="badge">Spot Problems Early</div>
+      <div class="badge">Avoid Mid-Summer Breakdowns</div>
+      <div class="badge">Lower Energy Waste</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+  SECTION 2 — SCROLL STATEMENT
+══════════════════════════════════════════ -->
+<section id="scroll-statement">
+  <div class="container">
+    <h2 class="statement-headline reveal">
+      Most AC Problems<br><span>Don't Start Big.</span>
+    </h2>
+    <div class="divider orange reveal"></div>
+    <ul class="statement-list reveal">
+      <li>A clogged filter.</li>
+      <li>Weak airflow.</li>
+      <li>A drain line issue.</li>
+      <li>A room that never cools down.</li>
+      <li>A power bill that suddenly jumps.</li>
+    </ul>
+    <p class="statement-body reveal reveal-delay-1">
+      The problem is <strong>most homeowners don't notice the warning signs</strong> until the system is already struggling. That's why we created this free checklist.
+    </p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+  SECTION 3 — BENEFITS
+══════════════════════════════════════════ -->
+<section id="benefits">
+  <div class="orb orb-blue" style="top:-150px;right:-200px;opacity:0.6;"></div>
+  <div class="container">
+    <span class="section-label reveal">What You'll Get</span>
+    <h2 class="section-headline reveal reveal-delay-1">Know What To Check<br>Before Your AC Quits</h2>
+    <div class="divider reveal reveal-delay-1"></div>
+    <p class="section-sub reveal reveal-delay-2">
+      This quick summer guide helps you catch the issues that often show up before a breakdown, so you can stay ahead of repairs, reduce strain on your system, and keep your home comfortable.
+    </p>
+    <ul class="benefit-list reveal reveal-delay-2">
+      <li>Check for early warning signs</li>
+      <li>Improve airflow and cooling performance</li>
+      <li>Spot drainage and moisture issues</li>
+      <li>Catch signs of rising energy waste</li>
+      <li>Know when it's time to call a pro</li>
+    </ul>
+    <a href="#form-section" class="btn-primary reveal reveal-delay-3">Send Me The Checklist</a>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+  SECTION 4 — CHECKLIST CARDS
+══════════════════════════════════════════ -->
+<section id="checklist">
+  <div class="container">
+    <span class="section-label reveal">Inside The Checklist</span>
+    <h2 class="section-headline reveal reveal-delay-1">What's Inside The Summer AC<br>Survival Checklist</h2>
+    <div class="divider reveal reveal-delay-1"></div>
+
+    <div class="cards-grid">
+
+      <div class="card reveal">
+        <div class="card-num">CARD 01</div>
+        <div class="card-title">Quick Safety &amp; System Check</div>
+        <p class="card-desc">Make sure your system starts clean, safe, and without obvious warning signs.</p>
+        <ul class="card-bullets">
+          <li>Check the outdoor unit for debris</li>
+          <li>Listen for unusual startup noises</li>
+          <li>Notice strange smells early</li>
+          <li>Confirm the system powers on normally</li>
+        </ul>
+      </div>
+
+      <div class="card reveal reveal-delay-1">
+        <div class="card-num">CARD 02</div>
+        <div class="card-title">Thermostat Basics</div>
+        <p class="card-desc">Small setting mistakes can lead to wasted energy and uneven comfort.</p>
+        <ul class="card-bullets">
+          <li>Set to Cool</li>
+          <li>Use Auto instead of On</li>
+          <li>Use a comfort-friendly setting that helps reduce overwork</li>
+        </ul>
+      </div>
+
+      <div class="card reveal reveal-delay-2">
+        <div class="card-num">CARD 03</div>
+        <div class="card-title">Airflow &amp; Filters</div>
+        <p class="card-desc">Poor airflow is one of the easiest issues to miss.</p>
+        <ul class="card-bullets">
+          <li>Find your air filter</li>
+          <li>Check if it looks dirty or restricted</li>
+          <li>Make sure vents and returns are open</li>
+          <li>Watch for rooms that stay hotter than others</li>
+        </ul>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-num">CARD 04</div>
+        <div class="card-title">Outdoor Unit Check</div>
+        <p class="card-desc">Your condenser needs room to work.</p>
+        <ul class="card-bullets">
+          <li>Remove leaves, grass, and debris</li>
+          <li>Keep at least 2 feet of clearance</li>
+          <li>Check for bent fins or visible damage</li>
+          <li>Watch for vibration, oil spots, or ice</li>
+        </ul>
+      </div>
+
+      <div class="card reveal reveal-delay-1">
+        <div class="card-num">CARD 05</div>
+        <div class="card-title">Indoor Unit &amp; Drainage</div>
+        <p class="card-desc">Moisture problems can turn into damage fast.</p>
+        <ul class="card-bullets">
+          <li>Check for water near the indoor unit</li>
+          <li>Notice musty or moldy smells</li>
+          <li>Watch for signs of a clogged drain line</li>
+          <li>Catch leaks before they become ceiling stains</li>
+        </ul>
+      </div>
+
+      <div class="card reveal reveal-delay-2">
+        <div class="card-num">CARD 06</div>
+        <div class="card-title">Comfort &amp; Performance</div>
+        <p class="card-desc">Your system may be running, but not performing well.</p>
+        <ul class="card-bullets">
+          <li>See how long it takes to cool a few degrees</li>
+          <li>Compare air from supply vents vs. return</li>
+          <li>Notice sticky humidity or weak cooling</li>
+          <li>Identify stubborn hot spots in the home</li>
+        </ul>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-num">CARD 07</div>
+        <div class="card-title">Energy Bill Watchpoints</div>
+        <p class="card-desc">Your utility bill often tells the story first.</p>
+        <ul class="card-bullets">
+          <li>Compare this month to the same month last year</li>
+          <li>Watch for unusual spikes in usage</li>
+          <li>Notice if the AC runs almost nonstop</li>
+        </ul>
+      </div>
+
+      <div class="card danger reveal reveal-delay-1">
+        <div class="card-num">CARD 08 — RED FLAGS</div>
+        <div class="card-title">Warning Signs That Can't Wait</div>
+        <p class="card-desc">Some problems mean don't wait.</p>
+        <ul class="card-bullets">
+          <li>Warm air coming from vents</li>
+          <li>Breaker tripping</li>
+          <li>Burning smell</li>
+          <li>Ice on the lines or unit</li>
+          <li>Loud grinding, banging, or screeching noises</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div style="text-align:center;" class="reveal">
+      <a href="#form-section" class="btn-primary">Get The Free Checklist</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+  SECTION 5 — TENSION
+══════════════════════════════════════════ -->
+<section id="tension">
+  <div class="orb orb-orange" style="top:-100px;left:-100px;opacity:0.5;"></div>
+  <div class="container">
+    <h2 class="tension-headline reveal">
+      A Small AC Problem In <span>April</span><br>
+      Can Become A Big Repair<br>In <span>July.</span>
+    </h2>
+    <p class="tension-body reveal reveal-delay-1">
+      Summer puts pressure on everything. If your system is already showing signs of <strong>weak airflow, poor cooling, moisture problems, or nonstop runtime,</strong> peak heat can push it over the edge. This checklist helps you catch those issues before they become emergency calls.
+    </p>
+    <a href="#form-section" class="btn-primary reveal reveal-delay-2">Get The Free Checklist</a>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+  SECTION 6 — RED FLAGS
+══════════════════════════════════════════ -->
+<section id="red-flags">
+  <div class="container">
+    <span class="section-label reveal" style="color:var(--orange)">Don't Ignore These</span>
+    <h2 class="section-headline reveal reveal-delay-1">Don't Ignore These<br>Warning Signs</h2>
+    <div class="divider orange reveal reveal-delay-1"></div>
+    <p class="section-sub reveal reveal-delay-2">If you notice any of these, it's time to pay attention.</p>
+    <div class="warning-grid reveal reveal-delay-2">
+      <div class="warning-item">Your AC is blowing warm air</div>
+      <div class="warning-item">Your home feels humid even when the thermostat is low</div>
+      <div class="warning-item">One or more rooms never cool down</div>
+      <div class="warning-item">The unit is making loud or unusual noises</div>
+      <div class="warning-item">You see ice on the lines or outdoor unit</div>
+      <div class="warning-item">Water is collecting near the indoor system</div>
+      <div class="warning-item">The breaker keeps tripping</div>
+      <div class="warning-item">Your power bill suddenly spikes</div>
+    </div>
+    <p class="closing-line reveal">Waiting usually doesn't make these problems cheaper.</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+  SECTION 7 — SECONDARY OFFER
+══════════════════════════════════════════ -->
+<section id="secondary-offer">
+  <div class="orb orb-blue" style="bottom:-200px;right:-200px;opacity:0.5;"></div>
+  <div class="container">
+    <div class="offer-box reveal">
+      <p class="offer-sub">Bonus Offer</p>
+      <h2 class="offer-headline">Checked 2 Or More<br><span>"Not OK" Boxes?</span></h2>
+      <p style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--orange);margin-bottom:20px;letter-spacing:1px;">Claim your Free Summer Comfort Inspection from Orbital Air.</p>
+      <p class="offer-body">
+        If the checklist reveals warning signs, weak cooling, drainage issues, or system stress, we'll take a closer look and help you understand what's going on.
+      </p>
+      <ul class="offer-items">
+        <li>Professional system check</li>
+        <li>Simple AC health report card</li>
+        <li>Clear explanation of any issues found</li>
+        <li>Honest repair or improvement options</li>
+      </ul>
+      <div style="display:flex;flex-wrap:wrap;gap:16px;">
+        <a href="#form-section" class="btn-primary">Claim Free Inspection</a>
+        <a href="tel:5045543704" class="btn-secondary">Call 504-554-3704</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+  SECTION 8 — WHY ORBITAL AIR
+══════════════════════════════════════════ -->
+<section id="why">
+  <div class="container">
+    <span class="section-label reveal">Why Orbital Air</span>
+    <h2 class="section-headline reveal reveal-delay-1">Comfort Shouldn't<br>Feel Complicated</h2>
+    <div class="divider reveal reveal-delay-1"></div>
+    <p class="section-sub reveal reveal-delay-2">
+      Orbital Air helps homeowners take the guesswork out of summer cooling problems with straightforward guidance, practical inspections, and solutions built around comfort, efficiency, and peace of mind.
+    </p>
+    <div class="trust-grid">
+      <div class="trust-item reveal">
+        <div class="trust-dot"></div>
+        <p>Straightforward recommendations — no upsell pressure, no confusion.</p>
+      </div>
+      <div class="trust-item reveal reveal-delay-1">
+        <div class="trust-dot"></div>
+        <p>Friendly, professional service built for real homeowners.</p>
+      </div>
+      <div class="trust-item reveal reveal-delay-2">
+        <div class="trust-dot"></div>
+        <p>Comfort-focused system guidance you can actually understand.</p>
+      </div>
+      <div class="trust-item reveal reveal-delay-3">
+        <div class="trust-dot"></div>
+        <p>Help spotting issues before they get worse — or more expensive.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+  SECTION 9 — FORM
+══════════════════════════════════════════ -->
+<section id="form-section">
+  <div class="orb orb-blue" style="top:-100px;left:50%;transform:translateX(-50%);opacity:0.5;"></div>
+  <div class="container">
+    <div class="form-wrap">
+      <span class="section-label reveal" style="justify-content:center;">Get It Now</span>
+      <h2 class="form-headline reveal reveal-delay-1">Get The Free Summer<br><span>AC Survival Checklist</span></h2>
+      <p class="form-sub reveal reveal-delay-2">Enter your info below and we'll send the checklist straight to you.</p>
+      <div class="form-fields reveal reveal-delay-2">
+        <div class="form-row">
+          <input type="text" id="f-first" placeholder="First Name" autocomplete="given-name" />
+          <input type="text" id="f-last" placeholder="Last Name" autocomplete="family-name" />
+        </div>
+        <input type="email" id="f-email" placeholder="Email Address" autocomplete="email" />
+        <input type="tel" id="f-phone" placeholder="Phone Number" autocomplete="tel" />
+        <input type="text" id="f-zip" placeholder="ZIP Code" autocomplete="postal-code" maxlength="10" />
+        <div id="form-error" style="display:none;font-family:'Space Mono',monospace;font-size:0.72rem;color:var(--orange);letter-spacing:1px;padding:10px 0;"></div>
+      </div>
+      <button id="submit-btn" class="btn-primary reveal reveal-delay-3" style="width:100%;display:block;text-align:center;font-size:0.82rem;" onclick="handleSubmit()">
+        Send Me The Checklist
+      </button>
+      <p class="consent reveal reveal-delay-4">By submitting, you agree to be contacted by Orbital Air regarding your request and related HVAC services.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+  SECTION 10 — FAQ
+══════════════════════════════════════════ -->
+<section id="faq">
+  <div class="container">
+    <span class="section-label reveal">Got Questions</span>
+    <h2 class="section-headline reveal reveal-delay-1">Frequently Asked<br>Questions</h2>
+    <div class="divider reveal reveal-delay-1"></div>
+    <div class="faq-list">
+
+      <div class="faq-item reveal">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Is the checklist really free?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">Yes. Just request it and we'll send it over. No catch, no payment required.</div>
+      </div>
+
+      <div class="faq-item reveal reveal-delay-1">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Is this checklist easy to use?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">Yes. It's written for homeowners and keeps everything simple — no technical background needed.</div>
+      </div>
+
+      <div class="faq-item reveal reveal-delay-2">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          What if I notice warning signs?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">If anything looks off, claim your Free Summer Comfort Inspection or call us at 504-554-3704. We'll take it from there.</div>
+      </div>
+
+      <div class="faq-item reveal reveal-delay-3">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          How long does it take?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">Most homeowners can work through it in around 10–15 minutes. It's designed to be fast and practical.</div>
+      </div>
+
+      <div class="faq-item reveal reveal-delay-4">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Do I need tools or HVAC experience?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">No. This is meant to help you spot obvious issues and know when it's time to call a professional. No tools, no technical knowledge required.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+  FINAL CTA
+══════════════════════════════════════════ -->
+<section id="final-cta">
+  <div class="orb orb-blue" style="bottom:-100px;left:-150px;opacity:0.5;"></div>
+  <div class="orb orb-orange" style="top:-100px;right:-100px;opacity:0.4;"></div>
+  <div class="container">
+    <h2 class="final-headline reveal">
+      <span class="line-blue">Catch The Problem</span><br>
+      <span style="color:var(--white);">Early.</span><br>
+      <span style="color:var(--white);">Protect Your</span><br>
+      <span class="line-orange">Comfort.</span><br>
+      <span style="color:var(--white);">Stay Ready</span><br>
+      <span class="line-blue">For Summer.</span>
+    </h2>
+    <p class="final-sub reveal reveal-delay-1">
+      Get the free checklist now, or call Orbital Air to claim your Free Summer Comfort Inspection.
+    </p>
+    <div class="final-ctas reveal reveal-delay-2">
+      <a href="#form-section" class="btn-primary">Get The Free Checklist</a>
+      <a href="tel:5045543704" class="btn-secondary">Call 504-554-3704</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <img src="" alt="Orbital Air" class="orbital-logo" style="height:44px;width:auto;filter:drop-shadow(0 0 8px rgba(0,170,255,0.3));" />
+    <div>
+      <div class="footer-logo">ORBITAL<span>AIR</span></div>
+      <div style="font-size:0.72rem;font-style:italic;color:var(--muted);margin-top:2px;letter-spacing:0.5px;">Where comfort surrounds you.</div>
+    </div>
+  </div>
+  <div>© 2025 Orbital Air. All rights reserved.</div>
+  <a href="tel:5045543704" class="nav-phone">504-554-3704</a>
+</footer>
+
+
+
+</div>
+
+<!-- ═══════════════════════════════════════
+     CHECKLIST PAGE VIEW
+═══════════════════════════════════════ -->
+<div id="view-checklist" style="display:none;">
+
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-left">
+    <img src="" alt="Orbital Air Logo" class="nav-logo-img orbital-logo" />
+    <div>
+      <div class="nav-logo">ORBITAL<span>AIR</span></div>
+      <div class="nav-slogan">Where comfort surrounds you.</div>
+    </div>
+  </div>
+  <a href="tel:5045543704" class="nav-phone">504-554-3704</a>
+</nav>
+
+<!-- ── PROGRESS BAR ── -->
+<div class="progress-bar-wrap">
+  <span class="progress-label">Progress</span>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="progress-stats">
+    <span>Checked: <span class="stat-ok" id="statOk">0</span></span>
+    <span>Not OK: <span class="stat-no" id="statNo">0</span></span>
+    <span>Red Flags: <span class="stat-flag" id="statFlag">0</span></span>
+  </div>
+</div>
+
+<!-- ── PAGE HEADER ── -->
+<div class="page-header">
+  <div class="ph-logo-block">
+    <img src="" alt="Orbital Air" class="ph-logo-img orbital-logo" />
+    <div class="ph-title-block">
+      <div class="ph-edition">Summer 2025 Edition</div>
+      <h1 class="ph-headline">Summer AC<br><span>Survival</span><br>Checklist</h1>
+      <p class="ph-sub">Orbital Air — Where comfort surrounds you.</p>
+    </div>
+  </div>
+  <div class="ph-right">
+    <div class="ph-score-badge">Total Items</div>
+    <span class="ph-total">27</span>
+    <span class="ph-total-label">To Review</span>
+  </div>
+</div>
+
+<!-- ── INTRO STRIP ── -->
+<div class="intro-strip">
+  Work through each section. Select OK or Not OK. If anything raises a flag — we're one call away at 504-554-3704.
+</div>
+
+<!-- ══════════════════════════════════
+  SECTION 1 — Safety & System Check
+══════════════════════════════════ -->
+<div class="checklist-section" id="sec1">
+  <div class="container">
+    <div class="section-header reveal">
+      <div>
+        <div class="section-num">Card 01 of 08</div>
+        <div class="section-title">Quick Safety &amp; System Check</div>
+        <div class="section-sub">Make sure your system starts clean, safe, and without obvious warning signs.</div>
+      </div>
+      <div class="section-score">Section Score: <span id="score-sec1">0 / 4</span></div>
+    </div>
+    <table class="cl-table reveal reveal-d1">
+      <thead>
+        <tr>
+          <th style="width:40px;"></th>
+          <th>Item</th>
+          <th class="center" style="width:90px;">✓ OK</th>
+          <th class="center" style="width:90px;">✗ Not OK</th>
+          <th style="width:180px;">Notes</th>
+        </tr>
+      </thead>
+      <tbody id="body-sec1">
+        <tr><td colspan="5" style="padding:0;"><div class="cl-row" data-sec="sec1" data-type="ok"><span class="cl-num">01</span><span class="cl-item">Outdoor unit is free of debris, leaves, and grass clippings</span><span class="cl-check-col"><span class="check-circle ok-circle" data-role="ok">✓</span></span><span class="cl-check-col"><span class="check-circle no-circle" data-role="no">✗</span></span><span class="cl-notes-col"><textarea class="cl-notes-input" placeholder="Notes..."></textarea></span></div></td></tr>
+        <tr><td colspan="5" style="padding:0;"><div class="cl-row" data-sec="sec1" data-type="ok"><span class="cl-num">02</span><span class="cl-item">System powers on and runs normally</span><span class="cl-check-col"><span class="check-circle ok-circle" data-role="ok">✓</span></span><span class="cl-check-col"><span class="check-circle no-circle" data-role="no">✗</span></span><span class="cl-notes-col"><textarea class="cl-notes-input" placeholder="Notes..."></textarea></span></div></td></tr>
+        <tr><td colspan="5" style="padding:0;"><div class="cl-row" data-sec="sec1" data-type="ok"><span class="cl-num">03</span><span class="cl-item">No unusual startup noises heard</span><span class="cl-check-col"><span class="check-circle ok-circle" data-role="ok">✓</span></span><span class="cl-check-col"><span class="check-circle no-circle" data-role="no">✗</span></span><span class="cl-notes-col"><textarea class="cl-notes-input" placeholder="Notes..."></textarea></span></div></td></tr>
+        <tr><td colspan="5" style="padding:0;"><div class="cl-row" data-sec="sec1" data-type="ok"><span class="cl-num">04</span><span class="cl-item">No strange or burning smells at startup</span><span class="cl-check-col"><span class="check-circle ok-circle" data-role="ok">✓</span></span><span class="cl-check-col"><span class="check-circle no-circle" data-role="no">✗</span></span><span class="cl-notes-col"><textarea class="cl-notes-input" placeholder="Notes..."></textarea></span></div></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+  SECTION 2 — Thermostat Basics
+══════════════════════════════════ -->
+<div class="checklist-section" id="sec2">
+  <div class="container">
+    <div class="section-header reveal">
+      <div>
+        <div class="section-num">Card 02 of 08</div>
+        <div class="section-title">Thermostat Basics</div>
+        <div class="section-sub">Small setting mistakes can lead to wasted energy and uneven comfort.</div>
+      </div>
+      <div class="section-score">Section Score: <span id="score-sec2">0 / 3</span></div>
+    </div>
+    <table class="cl-table reveal reveal-d1">
+      <thead>
+        <tr>
+          <th style="width:40px;"></th><th>Item</th><th class="center" style="width:90px;">✓ OK</th><th class="center" style="width:90px;">✗ Not OK</th><th style="width:180px;">Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td colspan="5" style="padding:0;"><div class="cl-row" data-sec="sec2" data-type="ok"><span class="cl-num">01</span><span class="cl-item">Mode is set to Cool (not Heat or Fan Only)</span><span class="cl-check-col"><span class="check-circle ok-circle" data-role="ok">✓</span></span><span class="cl-check-col"><span class="check-circle no-circle" data-role="no">✗</span></span><span class="cl-notes-col"><textarea class="cl-notes-input" placeholder="Notes..."></textarea></span></div></td></tr>
+        <tr><td colspan="5" style="padding:0;"><div class="cl-row" data-sec="sec2" data-type="ok"><span class="cl-num">02</span><span class="cl-item">Fan is set to Auto (not On)</span><span class="cl-check-col"><span class="check-circle ok-circle" data-role="ok">✓</span></span><span class="cl-check-col"><span class="check-circle no-circle" data-role="no">✗</span></span><span class="cl-notes-col"><textarea class="cl-notes-input" placeholder="Notes..."></textarea></span></div></td></tr>
+        <tr><td colspan="5" style="padding:0;"><div class="cl-row" data-sec="sec2" data-type="ok"><span class="cl-num">03</span><span class="cl-item">Temperature set to a comfort-efficient level (76–78°F recommended)</span><span class="cl-check-col"><span class="check-circle ok-circle" data-role="ok">✓</span></span><span class="cl-check-col"><span class="check-circle no-circle" data-role="no">✗</span></span><span class="cl-notes-col"><textarea class="cl-notes-input" placeholder="Notes..."></textarea></span></div></td></tr>
+      </tbody>
+    </table>
+    <div class="tip-box reveal reveal-d2">
+      <strong>Tip:</strong> Setting the fan to <em>Auto</em> instead of <em>On</em> reduces humidity buildup and helps your system run more efficiently — especially important in Louisiana summers.
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+  SECTION 3 — Airflow & Filters
+══════════════════════════════════ -->
+<div class="checklist-section" id="sec3">
+  <div class="container">
+    <div class="section-header reveal">
+      <div>
+        <div class="section-num">Card 03 of 08</div>
+        <div class="section-title">Airflow &amp; Filters</div>
+        <div class="section-sub">Poor airflow is one of the easiest issues to miss — and one of the most common causes of AC problems.</div>
+      </div>
+      <div class="section-score">Section Score: <span id="score-sec3">0 / 4</span></div>
+    </div>
+    <table class="cl-table reveal reveal-d1">
+      <thead>
+        <tr><th style="width:40px;"></th><th>Item</th><th class="center" style="width:90px;">✓ OK</th><th class="center" style="width:90px;">✗ Not OK</th><th style="width:180px;">Notes</th></tr>
+      </thead>
+      <tbody>
+        <tr><td colspan="5" style="padding:0;"><div class="cl-row" data-sec="sec3" data-type="ok"><span class="cl-num">01</span><span class="cl-item">Air filter located and visually inspected</span><span class="cl-check-col"><span class="check-circle ok-circle" data-role="ok">✓</span></span><span class="cl-check-col"><span class="check-circle no-circle" data-role="no">✗</span></span><span class="cl-notes-col"><textarea class="cl-notes-input" placeholder="Notes..."></textarea></span></div></td></tr>
+        <tr><td colspan="5" style="padding:0;"><div class="cl-row" data-sec="sec3" data-type="ok"><span class="cl-num">02</span><span class="cl-item">Filter is not visibly dirty, clogged, or collapsed</span><span class="cl-check-col"><span class="check-circle ok-circle" data-role="ok">✓</span></span><span class="cl-check-col"><span class="check-circle no-circle" data-role="no">✗</span></span><span class="cl-notes-col"><textarea class="cl-notes-input" placeholder="Notes..."></textarea></span></div></td></tr>
+        <tr><td colspan="5" style="padding:0;"><div class="cl-row" data-sec="sec3" data-type="ok"><span class="cl-num">03</span><span class="cl-item">All supply vents and return vents are open and unblocked</span><span class="cl-check-col"><span class="check-circle ok-circle" data-role="ok">✓</span></span><span class="cl-check-col"><span class="check-circle no-circle" data-role="no">✗</span></span><span class="cl-notes-col"><textarea class="cl-notes-input" placeholder="Notes..."></textarea></span></div></td></tr>
+        <tr><td colspan="5" style="padding:0;"><div class="cl-row" data-sec="sec3" data-type="ok"><span class="cl-num">04</span><span class="cl-item">No rooms consistently stay warmer than others</span><span class="cl-check-col"><span class="check-circle ok-circle" data-role="ok">✓</span></span><span class="cl-check-col"><span class="check-circle no-circle" data-role="no">✗</span></span><span class="cl-notes-col"><textarea class="cl-notes-input" placeholder="Notes..."></textarea></span></div></td></tr>
+      </tbody>
+    </table>
+    <div class="filter-guide reveal reveal-d2">
+      <div class="fg-item fg-ok"><div class="fg-label">✓ Light Gray</div><p>Still usable — monitor it</p></div>
+      <div class="fg-item fg-watch"><div class="fg-label">⚠ Dark Gray / Brown</div><p>Replace now before peak heat</p></div>
+      <div class="fg-item fg-bad"><div class="fg-label">✗ Collapsed / Bent</div><p>Replace immediately — airflow blocked</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+  SECTION 4 — Outdoor Unit
+══════════════════════════════════ -->
+<div class="checklist-section" id="sec4">
+  <div class="container">
+    <div class="section-header reveal">
+      <div>
+        <div class="section-num">Card 04 of 08</div>
+        <div class="section-title">Outdoor Unit Check</div>
+        <div class="section-sub">Your condenser needs room to breathe. Restricted units work harder and fail faster.</div>
+      </div>
+      <div class="section-score">Section Score: <span id="score-sec4">0 / 4</span></div>
+    </div>
+    <table class="cl-table reveal reveal-d1">
+      <thead>
+        <tr><th style="width:40px;"></th><th>Item</th><th class="center" style="width:90px;">✓ OK</th><th class="center" style="width:90px;">✗ Not OK</th><th style="width:180px;">Notes</th></tr>
+      </thead>
+      <tbody>
+        <tr><td colspan="5" style="padding:0;"><div class="cl-row" data-sec="sec4" data-type="ok"><span class="cl-num">01</span><span class="cl-item">At least 2 feet of clearance on all sides of the unit</span><span class="cl-check-col"><span class="check-circle ok-circle" data-role="ok">✓</span></span><span class="cl-check-col"><span class="check-circle no-circle" data-role="no">✗</span></span><span class="cl-notes-col"><textarea class="cl-notes-input" placeholder="Notes..."></textarea></span></div></td></tr>
+        <tr><td colspan="5" style="padding:0;"><div class="cl-row" data-sec="sec4" data-type="ok"><span class="cl-num">02</span><span class="cl-item">No leaves, grass clippings, or debris on or around unit</span><span class="cl-check-col"><span class="check-circle ok-circle" data-role="ok">✓</span></span><span class="cl-check-col"><span class="check-circle no-circle" data-role="no">✗</span></span><span class="cl-notes-col"><textarea class="cl-notes-input" placeholder="Notes..."></textarea></span></div></td></tr>
+        <tr><td colspan="5" style="padding:0;"><div class="cl-row" data-sec="sec4" data-type="ok"><span class="cl-num">03</span><span class="cl-item">No bent or visibly damaged fins on the unit</span><span class="cl-check-col"><span class="check-circle ok-circle" data-role="ok">✓</span></span><span class="cl-check-col"><span class="check-circle no-circle" data-role="no">✗</span></span><span class="cl-notes-col"><textarea class="cl-notes-input" placeholder="Notes..."></textarea></span></div></td></tr>
+        <tr><td colspan="5" style="padding:0;"><div class="cl-row" data-sec="sec4" data-type="ok"><span class="cl-num">04</span><span class="cl-item">No vibration, oil spots, or visible ice on or around unit</span><span class="cl-check-col"><span class="check-circle ok-circle" data-role="ok">✓</span></span><span class="cl-check-col"><span class="check-circle no-circle" data-role="no">✗</span></span><span class="cl-notes-col"><textarea class="cl-notes-input" placeholder="Notes..."></textarea></span></div></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+  SECTION 5 — Indoor Unit & Drainage
+══════════════════════════════════ -->
+<div class="checklist-section" id="sec5">
+  <div class="container">
+    <div class="section-header reveal">
+      <div>
+        <div class="section-num">Card 05 of 08</div>
+        <div class="section-title">Indoor Unit &amp; Drainage</div>
+        <div class="section-sub">Moisture problems can turn into damage fast — especially in Louisiana summers.</div>
+      </div>
+      <div class="section-score">Section Score: <span id="score-sec5">0 / 4</span></div>
+    </div>
+    <table class="cl-table reveal reveal-d1">
+      <thead>
+        <tr><th style="width:40px;"></th><th>Item</th><th class="center" style="width:90px;">✓ OK</th><th class="center" style="width:90px;">✗ Not OK</th><th style="width:180px;">Notes</th></tr>
+      </thead>
+      <tbody>
+        <tr><td colspan="5" style="padding:0;"><div class="cl-row" data-sec="sec5" data-type="ok"><span class="cl-num">01</span><span class="cl-item">No water pooling near the indoor air handler</span><span class="cl-check-col"><span class="check-circle ok-circle" data-role="ok">✓</span></span><span class="cl-check-col"><span class="check-circle no-circle" data-role="no">✗</span></span><span class="cl-notes-col"><textarea class="cl-notes-input" placeholder="Notes..."></textarea></span></div></td></tr>
+        <tr><td colspan="5" style="padding:0;"><div class="cl-row" data-sec="sec5" data-type="ok"><span class="cl-num">02</span><span class="cl-item">No musty or moldy smell from vents or the unit</span><span class="cl-check-col"><span class="check-circle ok-circle" data-role="ok">✓</span></span><span class="cl-check-col"><span class="check-circle no-circle" data-role="no">✗</span></span><span class="cl-notes-col"><textarea class="cl-notes-input" placeholder="Notes..."></textarea></span></div></td></tr>
+        <tr><td colspan="5" style="padding:0;"><div class="cl-row" data-sec="sec5" data-type="ok"><span class="cl-num">03</span><span class="cl-item">No visible signs of drain line clog or overflow</span><span class="cl-check-col"><span class="check-circle ok-circle" data-role="ok">✓</span></span><span class="cl-check-col"><span class="check-circle no-circle" data-role="no">✗</span></span><span class="cl-notes-col"><textarea class="cl-notes-input" placeholder="Notes..."></textarea></span></div></td></tr>
+        <tr><td colspan="5" style="padding:0;"><div class="cl-row" data-sec="sec5" data-type="ok"><span class="cl-num">04</span><span class="cl-item">No water stains on ceiling or walls near the indoor unit</span><span class="cl-check-col"><span class="check-circle ok-circle" data-role="ok">✓</span></span><span class="cl-check-col"><span class="check-circle no-circle" data-role="no">✗</span></span><span class="cl-notes-col"><textarea class="cl-notes-input" placeholder="Notes..."></textarea></span></div></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+  SECTION 6 — Comfort & Performance
+══════════════════════════════════ -->
+<div class="checklist-section" id="sec6">
+  <div class="container">
+    <div class="section-header reveal">
+      <div>
+        <div class="section-num">Card 06 of 08</div>
+        <div class="section-title">Comfort &amp; Performance</div>
+        <div class="section-sub">Your system may be running without actually doing its job well.</div>
+      </div>
+      <div class="section-score">Section Score: <span id="score-sec6">0 / 4</span></div>
+    </div>
+    <table class="cl-table reveal reveal-d1">
+      <thead>
+        <tr><th style="width:40px;"></th><th>Item</th><th class="center" style="width:90px;">✓ OK</th><th class="center" style="width:90px;">✗ Not OK</th><th style="width:180px;">Notes</th></tr>
+      </thead>
+      <tbody>
+        <tr><td colspan="5" style="padding:0;"><div class="cl-row" data-sec="sec6" data-type="ok"><span class="cl-num">01</span><span class="cl-item">Home reaches set temperature within a reasonable time</span><span class="cl-check-col"><span class="check-circle ok-circle" data-role="ok">✓</span></span><span class="cl-check-col"><span class="check-circle no-circle" data-role="no">✗</span></span><span class="cl-notes-col"><textarea class="cl-notes-input" placeholder="Notes..."></textarea></span></div></td></tr>
+        <tr><td colspan="5" style="padding:0;"><div class="cl-row" data-sec="sec6" data-type="ok"><span class="cl-num">02</span><span class="cl-item">Air from supply vents feels noticeably cooler than room air</span><span class="cl-check-col"><span class="check-circle ok-circle" data-role="ok">✓</span></span><span class="cl-check-col"><span class="check-circle no-circle" data-role="no">✗</span></span><span class="cl-notes-col"><textarea class="cl-notes-input" placeholder="Notes..."></textarea></span></div></td></tr>
+        <tr><td colspan="5" style="padding:0;"><div class="cl-row" data-sec="sec6" data-type="ok"><span class="cl-num">03</span><span class="cl-item">No stubborn hot spots or rooms that won't cool down</span><span class="cl-check-col"><span class="check-circle ok-circle" data-role="ok">✓</span></span><span class="cl-check-col"><span class="check-circle no-circle" data-role="no">✗</span></span><span class="cl-notes-col"><textarea class="cl-notes-input" placeholder="Notes..."></textarea></span></div></td></tr>
+        <tr><td colspan="5" style="padding:0;"><div class="cl-row" data-sec="sec6" data-type="ok"><span class="cl-num">04</span><span class="cl-item">Indoor humidity feels dry and comfortable, not sticky</span><span class="cl-check-col"><span class="check-circle ok-circle" data-role="ok">✓</span></span><span class="cl-check-col"><span class="check-circle no-circle" data-role="no">✗</span></span><span class="cl-notes-col"><textarea class="cl-notes-input" placeholder="Notes..."></textarea></span></div></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+  SECTION 7 — Energy Bill
+══════════════════════════════════ -->
+<div class="checklist-section" id="sec7">
+  <div class="container">
+    <div class="section-header reveal">
+      <div>
+        <div class="section-num">Card 07 of 08</div>
+        <div class="section-title">Energy Bill Watchpoints</div>
+        <div class="section-sub">Your utility bill often tells the story before the system does.</div>
+      </div>
+      <div class="section-score">Section Score: <span id="score-sec7">0 / 3</span></div>
+    </div>
+    <table class="cl-table reveal reveal-d1">
+      <thead>
+        <tr><th style="width:40px;"></th><th>Item</th><th class="center" style="width:90px;">✓ OK</th><th class="center" style="width:90px;">✗ Not OK</th><th style="width:180px;">Notes</th></tr>
+      </thead>
+      <tbody>
+        <tr><td colspan="5" style="padding:0;"><div class="cl-row" data-sec="sec7" data-type="ok"><span class="cl-num">01</span><span class="cl-item">This month's bill is consistent with the same month last year</span><span class="cl-check-col"><span class="check-circle ok-circle" data-role="ok">✓</span></span><span class="cl-check-col"><span class="check-circle no-circle" data-role="no">✗</span></span><span class="cl-notes-col"><textarea class="cl-notes-input" placeholder="Notes..."></textarea></span></div></td></tr>
+        <tr><td colspan="5" style="padding:0;"><div class="cl-row" data-sec="sec7" data-type="ok"><span class="cl-num">02</span><span class="cl-item">No unusual spikes in daily or monthly usage noticed</span><span class="cl-check-col"><span class="check-circle ok-circle" data-role="ok">✓</span></span><span class="cl-check-col"><span class="check-circle no-circle" data-role="no">✗</span></span><span class="cl-notes-col"><textarea class="cl-notes-input" placeholder="Notes..."></textarea></span></div></td></tr>
+        <tr><td colspan="5" style="padding:0;"><div class="cl-row" data-sec="sec7" data-type="ok"><span class="cl-num">03</span><span class="cl-item">AC cycles off normally — not running almost continuously</span><span class="cl-check-col"><span class="check-circle ok-circle" data-role="ok">✓</span></span><span class="cl-check-col"><span class="check-circle no-circle" data-role="no">✗</span></span><span class="cl-notes-col"><textarea class="cl-notes-input" placeholder="Notes..."></textarea></span></div></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+  SECTION 8 — Red Flags
+══════════════════════════════════ -->
+<div class="checklist-section danger-section" id="sec8">
+  <div class="container">
+    <div class="section-header reveal">
+      <div>
+        <div class="section-num" style="color:var(--orange);">Card 08 of 08 — Red Flag Warning Signs</div>
+        <div class="section-title" style="color:var(--orange);">⚠ Don't Ignore These</div>
+        <div class="section-sub">These require immediate attention. If any of these are present, stop running the system and call a pro.</div>
+      </div>
+      <div class="section-score">Flags Present: <span id="score-sec8" style="color:var(--orange);">0 / 5</span></div>
+    </div>
+    <table class="cl-table reveal reveal-d1">
+      <thead>
+        <tr><th style="width:40px;"></th><th>Warning Sign</th><th class="center" style="width:100px;">Present?</th><th class="center" style="width:80px;">All Clear?</th><th style="width:180px;">Notes</th></tr>
+      </thead>
+      <tbody>
+        <tr><td colspan="5" style="padding:0;"><div class="cl-row" data-sec="sec8" data-type="flag"><span class="cl-num">01</span><span class="cl-item">AC is blowing warm air from vents</span><span class="cl-check-col"><span class="check-circle no-circle" data-role="no" style="border-color:rgba(255,50,50,0.5);">⚠</span></span><span class="cl-check-col"><span class="check-circle ok-circle" data-role="ok">✓</span></span><span class="cl-notes-col"><textarea class="cl-notes-input" placeholder="Notes..."></textarea></span></div></td></tr>
+        <tr><td colspan="5" style="padding:0;"><div class="cl-row" data-sec="sec8" data-type="flag"><span class="cl-num">02</span><span class="cl-item">Breaker is tripping repeatedly</span><span class="cl-check-col"><span class="check-circle no-circle" data-role="no" style="border-color:rgba(255,50,50,0.5);">⚠</span></span><span class="cl-check-col"><span class="check-circle ok-circle" data-role="ok">✓</span></span><span class="cl-notes-col"><textarea class="cl-notes-input" placeholder="Notes..."></textarea></span></div></td></tr>
+        <tr><td colspan="5" style="padding:0;"><div class="cl-row" data-sec="sec8" data-type="flag"><span class="cl-num">03</span><span class="cl-item">Burning smell from unit or vents</span><span class="cl-check-col"><span class="check-circle no-circle" data-role="no" style="border-color:rgba(255,50,50,0.5);">⚠</span></span><span class="cl-check-col"><span class="check-circle ok-circle" data-role="ok">✓</span></span><span class="cl-notes-col"><textarea class="cl-notes-input" placeholder="Notes..."></textarea></span></div></td></tr>
+        <tr><td colspan="5" style="padding:0;"><div class="cl-row" data-sec="sec8" data-type="flag"><span class="cl-num">04</span><span class="cl-item">Ice visible on refrigerant lines or outdoor unit</span><span class="cl-check-col"><span class="check-circle no-circle" data-role="no" style="border-color:rgba(255,50,50,0.5);">⚠</span></span><span class="cl-check-col"><span class="check-circle ok-circle" data-role="ok">✓</span></span><span class="cl-notes-col"><textarea class="cl-notes-input" placeholder="Notes..."></textarea></span></div></td></tr>
+        <tr><td colspan="5" style="padding:0;"><div class="cl-row" data-sec="sec8" data-type="flag"><span class="cl-num">05</span><span class="cl-item">Loud grinding, banging, or screeching noises</span><span class="cl-check-col"><span class="check-circle no-circle" data-role="no" style="border-color:rgba(255,50,50,0.5);">⚠</span></span><span class="cl-check-col"><span class="check-circle ok-circle" data-role="ok">✓</span></span><span class="cl-notes-col"><textarea class="cl-notes-input" placeholder="Notes..."></textarea></span></div></td></tr>
+      </tbody>
+    </table>
+    <div class="danger-note reveal reveal-d2">
+      If you selected <strong>Present</strong> on any item above — stop using the system and call Orbital Air immediately. &nbsp;<strong>504-554-3704</strong>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+  RESULTS & SCORING
+══════════════════════════════════ -->
+<section id="results-section">
+  <div class="container">
+    <div style="margin-bottom:20px;" class="reveal">
+      <div class="section-num" style="color:var(--blue);">Your Results</div>
+      <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,5vw,4rem);line-height:1;margin-bottom:8px;">Checklist Summary</h2>
+      <p style="font-size:0.9rem;color:var(--muted);">Based on your selections above.</p>
+    </div>
+    <div class="results-grid reveal reveal-d1">
+      <div class="result-card total">
+        <div class="result-label">Items Reviewed</div>
+        <div class="result-num" id="res-total">0</div>
+        <div style="font-size:0.78rem;color:var(--muted);margin-top:6px;">of 27 total</div>
+      </div>
+      <div class="result-card">
+        <div class="result-label">Checked OK</div>
+        <div class="result-num" id="res-ok">0</div>
+      </div>
+      <div class="result-card not-ok">
+        <div class="result-label">Not OK</div>
+        <div class="result-num" id="res-no">0</div>
+      </div>
+      <div class="result-card red-flag">
+        <div class="result-label">Red Flags</div>
+        <div class="result-num" id="res-flag">0</div>
+      </div>
+    </div>
+
+    <div class="verdict-box reveal reveal-d2">
+      <div id="verdict-headline" style="font-family:'Bebas Neue',sans-serif;font-size:2rem;margin-bottom:10px;letter-spacing:1px;">Complete the checklist to see your result.</div>
+      <div id="verdict-body" style="font-size:0.95rem;color:rgba(240,244,255,0.6);line-height:1.75;max-width:600px;">Work through each section above and select OK or Not OK for every item. Your personalized result will appear here.</div>
+    </div>
+
+    <table class="scoring-table reveal reveal-d2">
+      <thead>
+        <tr>
+          <th>Result</th>
+          <th>Score Range</th>
+          <th>What It Means</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="score-tier tier-green">All Clear</span></td>
+          <td style="color:var(--muted);">0 Not OK / 0 Red Flags</td>
+          <td>Your system looks healthy. Run it with confidence this summer.</td>
+        </tr>
+        <tr>
+          <td><span class="score-tier tier-yellow">Watch It</span></td>
+          <td style="color:var(--muted);">1–3 Not OK / 0 Red Flags</td>
+          <td>A few things to monitor. Consider a tune-up before peak heat arrives.</td>
+        </tr>
+        <tr>
+          <td><span class="score-tier tier-red">Call Now</span></td>
+          <td style="color:var(--muted);">4+ Not OK or Any Red Flag</td>
+          <td>Your system needs attention. Claim your Free Comfort Inspection.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- CTA BLOCK -->
+    <div class="cta-block reveal reveal-d3" id="cta-block">
+      <div class="cta-sub">Ready For Your Next Step?</div>
+      <h2 class="cta-headline">Noticed Something?<br><span>Claim Your Free Inspection.</span></h2>
+      <p class="cta-body">If your checklist shows warning signs, weak cooling, drainage issues, or anything that looked "Not OK" — Orbital Air will take a closer look. No pressure. Just answers.</p>
+      <ul class="cta-items">
+        <li>Professional system check</li>
+        <li>Simple AC health report card</li>
+        <li>Clear explanation of any issues found</li>
+        <li>Honest repair or improvement options</li>
+      </ul>
+      <div class="cta-btns">
+        <a href="tel:5045543704" class="btn-primary">Claim Free Inspection</a>
+        <a href="tel:5045543704" class="btn-secondary">Call 504-554-3704</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-left">
+    <img src="" alt="Orbital Air" class="footer-logo-img orbital-logo" />
+    <div>
+      <div class="footer-logo">ORBITAL<span>AIR</span></div>
+      <div class="footer-slogan">Where comfort surrounds you.</div>
+    </div>
+  </div>
+  <div>© 2025 Orbital Air. All rights reserved.</div>
+  <a href="tel:5045543704" class="footer-phone">504-554-3704</a>
+</footer>
+
+
+
+</div>
+
+
+<script>
+/* ═══════════════════════════════════════════════════
+   ORBITAL AIR — UNIFIED SCRIPT
+   Handles: scroll reveal, nav, FAQ, form, view switch,
+            checklist interactions, results scoring
+═══════════════════════════════════════════════════ */
+
+/* ── GOOGLE SCRIPT URL ── */
+var GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwMdLjhZGwpgrLDCmy0UEuKT9K9QcNs3VwYMvJB68sXJXlaj3c8YLigmY-uJQFPP4FU/exec';
+
+/* ════════════════════════════════════════
+   VIEW SWITCHING
+════════════════════════════════════════ */
+function showChecklist() {
+  document.getElementById('view-landing').style.display  = 'none';
+  document.getElementById('view-checklist').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  setTimeout(function() {
+    document.querySelectorAll('#view-checklist .reveal').forEach(function(el) {
+      el.classList.add('visible');
+    });
+  }, 150);
+}
+
+/* ════════════════════════════════════════
+   SCROLL REVEAL
+════════════════════════════════════════ */
+(function() {
+  var revealObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        revealObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('#view-landing .reveal').forEach(function(el) {
+    revealObserver.observe(el);
+  });
+
+  // Hero instant reveal
+  document.querySelectorAll('#hero .reveal').forEach(function(el, i) {
+    setTimeout(function() { el.classList.add('visible'); }, i * 120);
+  });
+})();
+
+/* ════════════════════════════════════════
+   NAV SCROLL SHADOW
+════════════════════════════════════════ */
+window.addEventListener('scroll', function() {
+  var nav = document.querySelector('nav');
+  if (nav) {
+    nav.style.boxShadow = window.scrollY > 40
+      ? '0 4px 40px rgba(0,0,0,0.5)'
+      : 'none';
+  }
+});
+
+/* ════════════════════════════════════════
+   SMOOTH ANCHOR SCROLL (landing page)
+════════════════════════════════════════ */
+document.querySelectorAll('#view-landing a[href^="#"]').forEach(function(a) {
+  a.addEventListener('click', function(e) {
+    var target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+/* ════════════════════════════════════════
+   FAQ ACCORDION
+════════════════════════════════════════ */
+function toggleFaq(btn) {
+  var item = btn.closest('.faq-item');
+  var isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(function(i) {
+    i.classList.remove('open');
+  });
+  if (!isOpen) item.classList.add('open');
+}
+
+/* ════════════════════════════════════════
+   FORM — VALIDATION & SUBMISSION
+════════════════════════════════════════ */
+function showFormError(msg) {
+  var el = document.getElementById('form-error');
+  if (el) { el.textContent = '⚠ ' + msg; el.style.display = 'block'; }
+}
+function clearFormError() {
+  var el = document.getElementById('form-error');
+  if (el) el.style.display = 'none';
+}
+
+function setBtn(state) {
+  var btn = document.getElementById('submit-btn');
+  if (!btn) return;
+  if (state === 'loading') {
+    btn.textContent = 'Sending...';
+    btn.style.opacity = '0.6';
+    btn.style.pointerEvents = 'none';
+  } else if (state === 'success') {
+    btn.textContent = '✓ Opening Your Checklist...';
+    btn.style.opacity = '1';
+    btn.style.background = 'linear-gradient(135deg,#00aa55,#007733)';
+    btn.style.pointerEvents = 'none';
+  } else {
+    btn.textContent = 'Send Me The Checklist';
+    btn.style.opacity = '1';
+    btn.style.pointerEvents = 'auto';
+    btn.style.background = '';
+  }
+}
+
+function validateForm() {
+  var first = (document.getElementById('f-first') || {}).value || '';
+  var last  = (document.getElementById('f-last')  || {}).value || '';
+  var email = (document.getElementById('f-email') || {}).value || '';
+  var phone = (document.getElementById('f-phone') || {}).value || '';
+  var zip   = (document.getElementById('f-zip')   || {}).value || '';
+
+  if (!first.trim()) { showFormError('Please enter your first name.'); return false; }
+  if (!last.trim())  { showFormError('Please enter your last name.'); return false; }
+  if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    showFormError('Please enter a valid email address.'); return false;
+  }
+  if (!phone.trim() || !/^[\d\s\-\(\)\+]{7,}$/.test(phone)) {
+    showFormError('Please enter a valid phone number.'); return false;
+  }
+  if (!zip.trim()) { showFormError('Please enter your ZIP code.'); return false; }
+  return true;
+}
+
+function handleSubmit() {
+  clearFormError();
+  if (!validateForm()) return;
+  setBtn('loading');
+
+  var params = new URLSearchParams({
+    firstName:   (document.getElementById('f-first') || {}).value || '',
+    lastName:    (document.getElementById('f-last')  || {}).value || '',
+    email:       (document.getElementById('f-email') || {}).value || '',
+    phone:       (document.getElementById('f-phone') || {}).value || '',
+    zip:         (document.getElementById('f-zip')   || {}).value || '',
+    source:      'Orbital Air Landing Page',
+    submittedAt: new Date().toLocaleString('en-US', { timeZone: 'America/Chicago' })
+  });
+
+  try {
+    // GET request with URL params — most reliable method with no-cors.
+    // No preflight, no header restrictions, works from local files and any host.
+    fetch(GOOGLE_SCRIPT_URL + '?' + params.toString(), {
+      method: 'GET',
+      mode: 'no-cors'
+    }).catch(function() {});
+  } catch(e) {}
+
+  setBtn('success');
+  setTimeout(function() { showChecklist(); }, 900);
+}
+
+// Enter key support on form fields
+document.addEventListener('DOMContentLoaded', function() {
+  ['f-first','f-last','f-email','f-phone','f-zip'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') handleSubmit();
+    });
+  });
+});
+
+/* ════════════════════════════════════════
+   CHECKLIST — INTERACTIVE SCORING
+════════════════════════════════════════ */
+(function() {
+  var TOTAL_ITEMS = 27;
+  var sectionTotals = { sec1:4, sec2:3, sec3:4, sec4:4, sec5:4, sec6:4, sec7:3, sec8:5 };
+
+  function recalc() {
+    var totalOk = 0, totalNo = 0, totalFlag = 0;
+
+    document.querySelectorAll('.cl-row').forEach(function(row) {
+      var okC  = row.querySelector('.ok-circle');
+      var noC  = row.querySelector('.no-circle');
+      var type = row.dataset.type;
+      if (okC && okC.classList.contains('active')) totalOk++;
+      if (noC && noC.classList.contains('active')) {
+        if (type === 'flag') totalFlag++; else totalNo++;
+      }
+    });
+
+    // Section scores
+    ['sec1','sec2','sec3','sec4','sec5','sec6','sec7'].forEach(function(sec) {
+      var sOk = 0;
+      document.querySelectorAll('.cl-row[data-sec="' + sec + '"]').forEach(function(r) {
+        if (r.querySelector('.ok-circle.active')) sOk++;
+      });
+      var el = document.getElementById('score-' + sec);
+      if (el) el.textContent = sOk + ' / ' + sectionTotals[sec];
+    });
+
+    var flagCount = 0;
+    document.querySelectorAll('.cl-row[data-sec="sec8"]').forEach(function(r) {
+      if (r.querySelector('.no-circle.active')) flagCount++;
+    });
+    var el8 = document.getElementById('score-sec8');
+    if (el8) el8.textContent = flagCount + ' / 5';
+
+    var total = totalOk + totalNo + totalFlag;
+    var resTotal = document.getElementById('res-total');
+    var resOk    = document.getElementById('res-ok');
+    var resNo    = document.getElementById('res-no');
+    var resFlag  = document.getElementById('res-flag');
+    if (resTotal) resTotal.textContent = total;
+    if (resOk)    resOk.textContent    = totalOk;
+    if (resNo)    resNo.textContent    = totalNo;
+    if (resFlag)  resFlag.textContent  = totalFlag;
+
+    // Progress bar
+    var fill = document.getElementById('progressFill');
+    if (fill) fill.style.width = (total / TOTAL_ITEMS * 100) + '%';
+    var sOkEl   = document.getElementById('statOk');
+    var sNoEl   = document.getElementById('statNo');
+    var sFlagEl = document.getElementById('statFlag');
+    if (sOkEl)   sOkEl.textContent   = totalOk;
+    if (sNoEl)   sNoEl.textContent   = totalNo;
+    if (sFlagEl) sFlagEl.textContent = totalFlag;
+
+    // Verdict
+    var vh = document.getElementById('verdict-headline');
+    var vb = document.getElementById('verdict-body');
+    if (!vh || !vb) return;
+
+    if (total < TOTAL_ITEMS) {
+      vh.style.color = '';
+      vh.textContent = total + ' of 27 items reviewed.';
+      vb.textContent = 'Keep going — your full result will appear when all items are checked.';
+    } else if (totalFlag > 0) {
+      vh.style.color = '#ff4444';
+      vh.textContent = '⚠ Red Flags Detected — Call Now.';
+      vb.textContent = 'You have ' + totalFlag + ' red flag warning sign' + (totalFlag > 1 ? 's' : '') + '. Stop running your system and call Orbital Air immediately.';
+    } else if (totalNo >= 4) {
+      vh.style.color = 'var(--orange)';
+      vh.textContent = 'Your System Needs Attention.';
+      vb.textContent = 'You marked ' + totalNo + ' items as Not OK. Claim your Free Comfort Inspection before peak summer heat arrives.';
+    } else if (totalNo >= 1) {
+      vh.style.color = 'var(--orange)';
+      vh.textContent = 'A Few Things To Watch.';
+      vb.textContent = 'You have ' + totalNo + ' item' + (totalNo > 1 ? 's' : '') + ' marked Not OK. Consider a tune-up before the hottest months.';
+    } else {
+      vh.style.color = 'var(--blue)';
+      vh.textContent = '✓ Your System Looks Healthy.';
+      vb.textContent = 'Everything checked out. Run it with confidence this summer. If anything changes — give us a call.';
+    }
+  }
+
+  // Wire up checklist circle clicks
+  document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.cl-row').forEach(function(row) {
+      var okCircle = row.querySelector('.ok-circle');
+      var noCircle = row.querySelector('.no-circle');
+
+      if (okCircle) okCircle.addEventListener('click', function(e) {
+        e.stopPropagation();
+        var wasActive = okCircle.classList.contains('active');
+        okCircle.classList.toggle('active');
+        if (!wasActive && noCircle) noCircle.classList.remove('active');
+        row.classList.toggle('checked', okCircle.classList.contains('active'));
+        row.classList.remove('flagged');
+        recalc();
+      });
+
+      if (noCircle) noCircle.addEventListener('click', function(e) {
+        e.stopPropagation();
+        var wasActive = noCircle.classList.contains('active');
+        noCircle.classList.toggle('active');
+        if (!wasActive && okCircle) okCircle.classList.remove('active');
+        row.classList.toggle('flagged', noCircle.classList.contains('active'));
+        row.classList.remove('checked');
+        recalc();
+      });
+    });
+  });
+})();
+
+</script>
+</body>
+</html>
